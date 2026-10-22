@@ -98,6 +98,8 @@ window.DADOS = {
       titulo: "R. Joaquim Nabuco, 541 - 1°andar sala 108, Petrolina",
       local: "Empresarial Trade Center Dom Campelo",
       mapa: "R. Joaquim Nabuco, 541, Petrolina - PE",
+      // Foto do consultório (aparece na aba "Endereço"). Se o arquivo não existir, não aparece nada.
+      foto: "img/consultorio.jpg",
     },
   },
 

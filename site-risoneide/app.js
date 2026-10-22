@@ -119,6 +119,11 @@
   $("avatar").addEventListener("click", function () { abrirFoto(D.foto, "Foto de " + D.nome, this); });
   lightbox.addEventListener("click", function () { lightbox.hidden = true; document.body.classList.remove("travado"); if (focoFoto) focoFoto.focus(); });
 
+  // Foto do consultório: amplia ao tocar
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".foto-consultorio-btn"); if (b) abrirFoto(LOCAIS.end.foto, "Sala de atendimento do consultório", b);
+  });
+
   // Diplomas
   if (D.diplomas && D.diplomas.length) {
     $("diplomas").hidden = false;
@@ -177,6 +182,8 @@
     }
     var L = LOCAIS.end;
     return '<div class="consultorio"><div class="consultorio-titulo">' + I.local + "<div>" + esc(L.titulo) + "<small>" + esc(L.local) + "</small></div></div>" +
+      (L.foto ? '<figure class="foto-consultorio"><button type="button" class="foto-consultorio-btn" aria-label="Ampliar foto do consultório"><img src="' + esc(L.foto) +
+        '" alt="Sala de atendimento do consultório" loading="lazy" onerror="this.closest(\'figure\').remove()"></button><figcaption>Nosso consultório: um espaço acolhedor e reservado para o seu atendimento.</figcaption></figure>' : "") +
       '<iframe class="mapa" loading="lazy" title="Mapa do consultório" src="https://maps.google.com/maps?q=' + encodeURIComponent(L.mapa) + '&output=embed"></iframe>' +
       '<p><a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(L.mapa) + '">Como chegar</a></p>' +
       '<button class="btn btn-verde" data-acao="solicitar" data-modalidade="Presencial">Agendar consulta presencial</button>' +
