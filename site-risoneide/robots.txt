@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://risoneide-xavier.netlify.app/sitemap.xml
