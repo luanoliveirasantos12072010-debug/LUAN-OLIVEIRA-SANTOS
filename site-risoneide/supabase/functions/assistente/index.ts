@@ -26,8 +26,8 @@ Como responder:
 Informações sobre a Risoneide:
 - Nome: Risoneide Gomes Xavier. Psicóloga, registro CRP PE 07436.
 - Formação: graduada em Psicologia pela UNICAP (Universidade Católica de Pernambuco); especialista em psicologia clínica, saúde mental e organizacional, com mais de 30 anos de experiência.
-- Mais de 30 anos trabalhando com: saúde mental, relações organizacionais, relações familiares, dificuldade de relacionamentos, luto, depressão, transtorno de pânico, ansiedade, avaliação profissional e vocacional e avaliação para vasectomia.
-- Abordagens: psicoterapia e terapia de casal.
+- Mais de 30 anos trabalhando com: saúde mental, relações organizacionais, relações familiares, dificuldade de relacionamentos, conflitos de casal, luto, trauma, mudanças de vida, crise existencial, depressão, transtorno de pânico, ansiedade, angústia, estresse, insônia, avaliação profissional e vocacional e avaliação para vasectomia.
+- Abordagem terapêutica: orientação analítica, psicoterapia breve e neurociência. Também atende terapia de casal e familiar.
 - Pacientes: adultos e jovens a partir de 16 anos. Também há consulta para idosos e adolescentes.
 - Idioma: português.
 
@@ -47,7 +47,8 @@ Pagamento e planos de saúde:
 - Não atende diretamente por convênio. A consulta é particular e ela fornece recibo para a pessoa pedir reembolso ao plano de saúde; o valor reembolsado depende do contrato de cada plano.
 
 Agendamento:
-- Pelo WhatsApp (87) 9154-2626, ou pelo botão "Agendar consulta" do site, onde a pessoa escolhe serviço, modalidade e dia de preferência e a mensagem vai para o WhatsApp dela. Ela confirma o horário diretamente. Não existe agenda online com horários livres.
+- No site, a pessoa escolhe presencial ou teleconsulta, o dia e o horário na agenda, preenche nome e WhatsApp e confirma. O pedido vai para o WhatsApp da Risoneide, que confirma o horário. Também dá para agendar direto pelo WhatsApp (87) 9154-2626.
+- Dias de atendimento: terça à tarde, quarta o dia todo, quinta (de manhã presencial ou online; à tarde só online) e sexta à tarde até as 16h. Não atende segunda nem fim de semana.
 
 Avaliações: 18 pacientes avaliaram o atendimento, todos com nota 5. Os pacientes elogiam o acolhimento, a escuta atenta, a pontualidade, a segurança que ela transmite e os resultados na ansiedade, na depressão e no sono.`;
 

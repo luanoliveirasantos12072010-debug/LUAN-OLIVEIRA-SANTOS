@@ -111,8 +111,25 @@
   });
 
   var lightbox = $("lightbox");
-  $("avatar").addEventListener("click", function () { lightbox.hidden = false; document.body.classList.add("travado"); lightbox.querySelector("button").focus(); });
-  lightbox.addEventListener("click", function () { lightbox.hidden = true; document.body.classList.remove("travado"); $("avatar").focus(); });
+  var focoFoto = null;
+  function abrirFoto(src, alt, origem) {
+    var img = lightbox.querySelector("img"); img.src = src; img.alt = alt;
+    focoFoto = origem; lightbox.hidden = false; document.body.classList.add("travado"); lightbox.querySelector("button").focus();
+  }
+  $("avatar").addEventListener("click", function () { abrirFoto(D.foto, "Foto de " + D.nome, this); });
+  lightbox.addEventListener("click", function () { lightbox.hidden = true; document.body.classList.remove("travado"); if (focoFoto) focoFoto.focus(); });
+
+  // Diplomas
+  if (D.diplomas && D.diplomas.length) {
+    $("diplomas").hidden = false;
+    $("lista-diplomas").innerHTML = D.diplomas.map(function (x, i) {
+      return '<button class="diploma" data-i="' + i + '"><img src="' + esc(x.foto) + '" alt="' + esc(x.legenda || "Diploma") + '" loading="lazy"><span>' + esc(x.legenda || "") + "</span></button>";
+    }).join("");
+    $("lista-diplomas").addEventListener("click", function (e) {
+      var b = e.target.closest(".diploma"); if (!b) return;
+      var x = D.diplomas[+b.dataset.i]; abrirFoto(x.foto, x.legenda || "Diploma", b);
+    });
+  }
 
   // =================== EXPERIÊNCIA ===================
   $("n-formacao").textContent = D.formacao.length;
@@ -222,12 +239,21 @@
   function isoDe(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function dataDe(iso) { var p = iso.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function dataLonga(iso) { var d = dataDe(iso); return SEM_LONGO[d.getDay()] + ", " + d.getDate() + " de " + MES[d.getMonth()].toLowerCase(); }
-  function horariosDo(d) {
-    var limite = Date.now() + AG.antecedenciaHoras * 3600000;
-    return (AG.horarios[d.getDay()] || []).filter(function (h) {
-      var t = h.split(":"); var x = new Date(d); x.setHours(+t[0], +t[1], 0, 0); return x.getTime() >= limite;
+  function horariosDo(d, mod) {
+    var limite = Date.now() + AG.antecedenciaHoras * 3600000, iso = isoDe(d);
+    var tabela = mod === "Teleconsulta" ? AG.online : AG.presencial;
+    var bloqueadosDoDia = [];
+    (AG.bloqueios || []).forEach(function (b) {
+      if (typeof b === "string" && b === iso) bloqueadosDoDia = null;
+      else if (b && typeof b === "object" && b[iso] && bloqueadosDoDia) bloqueadosDoDia = bloqueadosDoDia.concat(b[iso]);
+    });
+    if (bloqueadosDoDia === null) return [];
+    return ((tabela || {})[d.getDay()] || []).filter(function (h) {
+      var t = h.split(":"); var x = new Date(d); x.setHours(+t[0], +t[1], 0, 0);
+      return x.getTime() >= limite && bloqueadosDoDia.indexOf(h) === -1;
     });
   }
+
   function modsPermitidas() {
     if (ped && ped.servico != null) return D.servicos[ped.servico].locais.map(function (c) { return c === "tele" ? "Teleconsulta" : "Presencial"; });
     return ["Presencial", "Teleconsulta"];
@@ -238,7 +264,7 @@
     var colunas = "";
     for (var i = cal.pag * 4; i < cal.pag * 4 + 4; i++) {
       var d = new Date(hoje); d.setDate(hoje.getDate() + i);
-      var hs = horariosDo(d), iso = isoDe(d);
+      var hs = horariosDo(d, cal.mod), iso = isoDe(d);
       colunas += '<div class="cal-dia"><div class="cal-dia-cab"><b>' + (i === 0 ? "Hoje" : i === 1 ? "Amanhã" : SEM[d.getDay()]) + "</b><small>" + d.getDate() + " " + MES[d.getMonth()] + "</small></div>" +
         (hs.length ? hs.map(function (h) { return '<button class="cal-hora" data-dia="' + iso + '" data-hora="' + h + '">' + h + "</button>"; }).join("") : '<span class="cal-vazio">—</span>') + "</div>";
     }

@@ -32,13 +32,19 @@ window.DADOS = {
     "Especialização em Psicologia Clínica",
     "Especialização em Saúde Mental e Psicologia Organizacional",
   ],
+  // FOTOS DOS DIPLOMAS: coloque as imagens na pasta img/diplomas/ e liste aqui.
+  // Ex.: { foto: "img/diplomas/unicap.jpg", legenda: "Psicologia — UNICAP" },
+  // Enquanto a lista estiver vazia, a seção "Formação e diplomas" não aparece.
+  diplomas: [],
+
   sobreResumo: "Formada pela UNICAP, especialista em psicologia clínica, saúde mental e organizacional, com mais de 30 anos de experiência.",
   trabalhoComo: ["Psicóloga"],
-  abordagens: ["Terapia de casal", "Psicoterapia"],
+  abordagens: ["Orientação analítica", "Psicoterapia breve", "Neurociência"],
   // Mais de 30 anos trabalhando com:
   experienciaEm: [
     "Saúde mental", "Relações organizacionais", "Relações familiares", "Dificuldade de relacionamentos",
-    "Luto", "Depressão", "Transtorno de pânico", "Ansiedade",
+    "Conflitos de casal", "Luto", "Trauma", "Mudanças de vida", "Crise existencial",
+    "Depressão", "Transtorno de pânico", "Ansiedade", "Angústia", "Estresse", "Insônia",
     "Avaliação profissional e vocacional", "Avaliação para vasectomia",
   ],
   pacientes: [
@@ -47,16 +53,25 @@ window.DADOS = {
   ],
   idiomas: ["Português"],
   // AGENDA ONLINE (como no Doctoralia: a pessoa escolhe dia e horário)
-  // CONFIRMAR COM A RISONEIDE: horários de atendimento por dia da semana.
-  // 0 = domingo, 1 = segunda, ..., 6 = sábado. Dia sem horário = não atende.
+  // Horários de cada dia da semana, separados por modalidade.
+  // 0 = domingo, 1 = segunda, 2 = terça, 3 = quarta, 4 = quinta, 5 = sexta, 6 = sábado.
+  // Dia que não aparece na lista = sem atendimento.
   agenda: {
-    horarios: {
-      1: ["08:00", "09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"],
-      2: ["08:00", "09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"],
-      3: ["08:00", "09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"],
-      4: ["08:00", "09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"],
-      5: ["08:00", "09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"],
+    presencial: {
+      2: ["14:00", "15:00", "16:00", "17:00"],                                   // terça: só à tarde
+      3: ["08:00", "09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"], // quarta: dia todo
+      4: ["08:00", "09:00", "10:00", "11:00"],                                   // quinta: manhã (tarde só online)
+      5: ["14:00", "15:00"],                                                     // sexta: tarde, até as 16h
     },
+    online: {
+      2: ["14:00", "15:00", "16:00", "17:00"],
+      3: ["08:00", "09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"],
+      4: ["08:00", "09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"], // quinta à tarde: só online
+      5: ["14:00", "15:00"],
+    },
+    // Datas bloqueadas (férias, feriados, compromissos), no formato "AAAA-MM-DD".
+    // Para bloquear só alguns horários de um dia: { "2026-11-02": ["14:00", "15:00"] }
+    bloqueios: [],
     antecedenciaHoras: 3, // não mostra horários que começam em menos de 3 horas
     dias: 28,             // quantos dias para frente aparecem
   },
