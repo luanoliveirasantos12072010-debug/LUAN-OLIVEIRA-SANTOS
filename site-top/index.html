@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Site Top</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Site Top: crie sites profissionais com IA em segundos. Descreva o negócio, edite conversando e publique com um clique.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: navy workspace — landing with a live prompt hero, then a two-pane studio (chat ⟷ live preview). */
+:root{
+  --bg:#060f22; --bg-2:#0a1730; --surface:#0e1d3b; --raised:#132649; --line:#1e3460; --line-2:#2a4479;
+  --text:#eaf0fb; --muted:#93a6c9; --faint:#5f739b;
+  --accent:#4c9dff; --accent-2:#8cc6ff; --accent-ink:#04122b; --gold:#f1c56b;
+  --ok:#3ccf8e; --warn:#f1c56b; --err:#ff6b7a;
+  --f-display:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;
+  --f-body:'DM Sans',ui-sans-serif,system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --r-sm:10px; --r:16px; --r-lg:24px;
+  --gutter-l:max(16px, env(safe-area-inset-left, 0px)); --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--accent-2)}
+h1,h2,h3{font-family:var(--f-display);letter-spacing:-.02em;text-wrap:balance;margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.mono{font-family:var(--f-mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s,transform .15s,opacity .2s;white-space:nowrap;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent-2)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line-2)}
+.btn-ghost:hover{background:var(--raised)}
+.btn-quiet{background:transparent;color:var(--muted);padding:8px 12px}
+.btn-quiet:hover{color:var(--text);background:var(--raised)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn svg{width:16px;height:16px;flex:none}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:18px;color:var(--text);text-decoration:none;letter-spacing:-.02em}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,var(--accent),#1d5fd1);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.logo-mark svg{width:18px;height:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--muted);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;transition:all .2s}
+.chip:hover{color:var(--text);border-color:var(--accent)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.pill-draft{color:var(--muted);background:var(--raised)}
+.pill-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+.field{display:grid;gap:6px}
+.field label{font-size:13px;color:var(--muted);font-weight:500}
+.input{width:100%;background:var(--bg-2);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:11px 14px;outline:none;transition:border-color .2s}
+.input:focus{border-color:var(--accent)}
+.hint{font-size:12.5px;color:var(--faint)}
+.view{min-height:100%}
+
+/* ---------- Landing ---------- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bg)}
+.topbar-in{max-width:1200px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r);height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.topnav{display:flex;gap:6px;align-items:center}
+.container{max-width:1200px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.hero{position:relative;overflow:hidden;padding-block:72px 40px}
+.hero::before{content:"";position:absolute;inset:-200px -20% auto;height:720px;background:radial-gradient(600px 340px at 50% 30%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),radial-gradient(500px 300px at 85% 10%,color-mix(in srgb,#1d5fd1 26%,transparent),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 20%,#000 20%,transparent 75%);opacity:.35;pointer-events:none}
+.hero-in{position:relative;z-index:1;text-align:center;max-width:860px;margin:0 auto}
+.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.04;font-weight:800;margin:18px 0}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:620px;margin:0 auto 34px}
+.composer{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:14px;text-align:left;box-shadow:0 30px 80px -40px rgba(0,0,0,.8),0 0 0 6px color-mix(in srgb,var(--accent) 6%,transparent);transition:border-color .2s}
+.composer:focus-within{border-color:var(--accent)}
+.composer textarea{width:100%;min-height:96px;resize:none;background:transparent;border:0;outline:none;font-size:16px;line-height:1.55;padding:6px 8px;color:var(--text)}
+.composer textarea::placeholder{color:var(--faint)}
+.composer-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:4px 4px 0}
+.composer-meta{display:flex;align-items:center;gap:8px;color:var(--faint);font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.showcase{position:relative;z-index:1;margin-top:56px}
+.browser{border:1px solid var(--line-2);border-radius:18px;background:var(--surface);overflow:hidden;box-shadow:0 50px 120px -50px #000}
+.browser-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+.url{flex:1;min-width:0;font-family:var(--f-mono);font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.showcase-frame{position:relative;height:520px;overflow:hidden;background:#fff}
+.showcase-frame iframe{position:absolute;top:0;left:0;width:1280px;height:1040px;border:0;transform-origin:0 0}
+.showcase-tabs{display:flex;gap:6px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.showcase-tabs button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
+.showcase-tabs button[aria-pressed="true"]{background:var(--raised);color:var(--text);border-color:var(--line-2)}
+.section{padding-block:96px}
+.section-head{max-width:640px;margin-bottom:44px}
+.section-head h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:12px 0}
+.section-head p{color:var(--muted);font-size:17px;margin:0}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.feature{background:var(--bg-2);padding:30px}
+.feature .ico{width:40px;height:40px;border-radius:11px;background:var(--raised);display:grid;place-items:center;color:var(--accent-2);margin-bottom:18px}
+.feature .ico svg{width:20px;height:20px}
+.feature h3{font-size:18px;margin-bottom:8px}
+.feature p{color:var(--muted);margin:0;font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{border-top:1px solid var(--line-2);padding-top:22px}
+.step b{font-family:var(--f-mono);font-size:13px;color:var(--accent-2);font-weight:500}
+.step h3{font-size:20px;margin:10px 0 8px}
+.step p{color:var(--muted);margin:0}
+.niches{display:flex;flex-wrap:wrap;gap:10px}
+.niche{border:1px solid var(--line-2);border-radius:14px;padding:14px 18px;background:var(--bg-2);display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color .2s,background .2s;color:var(--text)}
+.niche:hover{border-color:var(--accent);background:var(--surface)}
+.niche i{width:12px;height:12px;border-radius:4px;flex:none}
+.cta-band{border:1px solid var(--line-2);border-radius:28px;padding:56px 40px;text-align:center;background:radial-gradient(500px 220px at 50% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),var(--bg-2)}
+.cta-band h2{font-size:clamp(28px,4vw,44px);margin-bottom:14px}
+.cta-band p{color:var(--muted);margin:0 0 28px}
+.footer{border-top:1px solid var(--line);padding-block:32px;color:var(--faint);font-size:13px}
+.footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- Auth modal / modals ---------- */
+.overlay{position:fixed;inset:0;z-index:60;background:color-mix(in srgb,#020713 70%,transparent);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));animation:fade .2s ease}
+.modal{width:100%;max-width:440px;max-height:calc(100% - 20px);overflow:auto;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:28px;box-shadow:0 40px 100px -30px #000;animation:pop .25s cubic-bezier(.2,.9,.3,1.2)}
+.modal.wide{max-width:560px}
+.modal h2{font-size:24px;margin-bottom:6px}
+.modal .lead{color:var(--muted);margin:0 0 22px}
+.modal-x{float:right;margin:-8px -8px 0 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:20px}
+.tabs button{border:0;background:transparent;color:var(--muted);padding:9px;border-radius:9px;cursor:pointer;font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--raised);color:var(--text)}
+.google-btn{width:100%;background:#fff;color:#1f2937;border-radius:12px;padding:12px;font-weight:600;border:0;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:filter .2s}
+.google-btn:hover{filter:brightness(.95)}
+.divider{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px;margin:18px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.stack{display:grid;gap:14px}
+.form-err{color:var(--err);font-size:13px;min-height:1px}
+.note{border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);background:color-mix(in srgb,var(--gold) 8%,transparent);color:var(--text);border-radius:12px;padding:12px 14px;font-size:13px}
+.note b{color:var(--gold)}
+
+/* ---------- App shell / Dashboard ---------- */
+.app-top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);border-bottom:1px solid var(--line);background:var(--bg-2);position:sticky;top:env(safe-area-inset-top,0px);z-index:30}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,var(--accent),#1d5fd1);display:grid;place-items:center;font-weight:700;color:var(--accent-ink);font-size:13px;overflow:hidden;border:0;cursor:pointer;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.menu{position:absolute;right:0;top:44px;min-width:240px;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;padding:6px;box-shadow:0 20px 50px -20px #000;z-index:40}
+.menu .who{padding:10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.menu .who small{color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis}
+.menu button{width:100%;text-align:left;background:transparent;border:0;padding:9px 12px;border-radius:9px;cursor:pointer;display:flex;gap:10px;align-items:center;color:var(--text)}
+.menu button:hover{background:var(--raised)}
+.menu svg{width:16px;height:16px;color:var(--muted)}
+.dash{max-width:1200px;margin:0 auto;padding-block:44px 80px;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.dash-hello{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.dash-hello h1{font-size:clamp(26px,3.4vw,36px)}
+.dash-hello p{color:var(--muted);margin:6px 0 0}
+.status-row{display:flex;gap:8px;flex-wrap:wrap}
+.grid-head{display:flex;align-items:center;justify-content:space-between;margin:48px 0 16px;gap:12px;flex-wrap:wrap}
+.grid-head h2{font-size:20px}
+.search{max-width:260px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;color:inherit}
+.card:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.thumb{position:relative;aspect-ratio:16/10;max-width:100%;overflow:hidden;background:var(--raised);border-bottom:1px solid var(--line)}
+.thumb iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
+.thumb .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);font-size:13px}
+.card-body{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card-body h3{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-body small{color:var(--faint);font-size:12px}
+.card-body > div{min-width:0}
+.empty-state{border:1px dashed var(--line-2);border-radius:18px;padding:48px 24px;text-align:center;color:var(--muted)}
+
+/* ---------- Editor ---------- */
+.editor{height:100%;display:grid;grid-template-rows:auto 1fr}
+.ed-top{display:flex;align-items:center;gap:10px;height:56px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);border-bottom:1px solid var(--line);background:var(--bg-2)}
+.ed-name{background:transparent;border:1px solid transparent;border-radius:8px;padding:6px 8px;font-weight:600;min-width:0;width:min(280px,40vw);outline:none}
+.ed-name:hover,.ed-name:focus{border-color:var(--line-2);background:var(--bg)}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--muted);padding:6px 9px;border-radius:7px;cursor:pointer;display:grid;place-items:center}
+.seg button svg{width:16px;height:16px}
+.seg button[aria-pressed="true"]{background:var(--raised);color:var(--text)}
+.spacer{flex:1}
+.ed-main{display:grid;grid-template-columns:380px minmax(0,1fr);min-height:0}
+.chat{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--bg-2);min-height:0}
+.msgs{flex:1;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:92%;font-size:14.5px;line-height:1.55}
+.msg.user{align-self:flex-end;background:var(--raised);border:1px solid var(--line-2);border-radius:16px 16px 4px 16px;padding:10px 14px}
+.msg.ai{align-self:flex-start;display:flex;gap:10px}
+.msg.ai .logo-mark{width:26px;height:26px;border-radius:8px;flex:none}
+.msg.ai .logo-mark svg{width:14px;height:14px}
+.msg.ai p{margin:2px 0 0}
+.msg.err p{color:var(--err)}
+.typing{display:inline-flex;gap:4px;padding-top:8px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.chat-in{padding:12px;border-top:1px solid var(--line)}
+.chat-box{background:var(--bg);border:1px solid var(--line-2);border-radius:16px;padding:8px;transition:border-color .2s}
+.chat-box:focus-within{border-color:var(--accent)}
+.chat-box textarea{width:100%;resize:none;background:transparent;border:0;outline:none;padding:6px;min-height:52px;max-height:180px}
+.chat-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sugs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.sugs .chip{font-size:12px;padding:5px 10px;flex:none}
+.stage{position:relative;background:var(--bg);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;min-height:0;overflow:auto;display:flex;justify-content:center;padding:20px}
+.frame{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px -30px #000;border:1px solid var(--line-2);transition:width .35s cubic-bezier(.3,.8,.3,1);height:100%;min-height:480px;width:100%;max-width:100%}
+.frame[data-device="tablet"]{width:820px}
+.frame[data-device="mobile"]{width:390px;border-radius:28px;border-width:8px;border-color:#1a2a4c}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.building{position:absolute;inset:20px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2);display:grid;place-items:center;z-index:2}
+.build-card{width:min(360px,90%);display:grid;gap:14px}
+.build-card h3{font-size:18px}
+.bstep{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:14px;transition:color .3s}
+.bstep.on{color:var(--text)}.bstep.done{color:var(--muted)}
+.bstep i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line-2);flex:none;display:grid;place-items:center}
+.bstep.on i{border-color:var(--accent);border-top-color:transparent;animation:spin .8s linear infinite}
+.bstep.done i{border-color:var(--ok);background:var(--ok)}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;width:30%;background:linear-gradient(90deg,var(--accent),var(--accent-2));animation:slide 1.4s ease-in-out infinite}
+.mob-tabs{display:none}
+.copy-row{display:flex;gap:8px}
+.copy-row .input{font-family:var(--f-mono);font-size:13px}
+.steps-list{margin:0;padding-left:20px;color:var(--muted);display:grid;gap:8px;font-size:14px}
+.steps-list b{color:var(--text)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--raised);border:1px solid var(--line-2);color:var(--text);padding:11px 18px;border-radius:12px;z-index:80;box-shadow:0 20px 40px -15px #000;font-size:14px;animation:pop .25s ease;max-width:calc(100% - 32px)}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:900px){
+  .features,.steps{grid-template-columns:1fr}
+  .showcase-frame{height:360px}
+  .ed-main{grid-template-columns:1fr}
+  .chat{border-right:0}
+  .ed-main[data-tab="preview"] .chat{display:none}
+  .ed-main[data-tab="chat"] .stage{display:none}
+  .mob-tabs{display:flex}
+  .seg.devices,.hide-sm{display:none}
+  .stage{padding:10px}
+  .frame{min-height:0}
+  .section{padding-block:64px}
+  .cta-band{padding:40px 20px}
+}
+@media (max-width:560px){
+  .topnav .btn-ghost{display:none}
+  .ed-name{width:34vw}
+  .hero{padding-block:48px 24px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>window.SITETOP_CONFIG = window.SITETOP_CONFIG || {};</script>
+<script src="config.js"></script>
+<script src="generator.js"></script>
+<script>
+(function () {
+'use strict';
+const CFG = Object.assign({ supabaseUrl: '', supabaseAnonKey: '', geminiApiKey: '', geminiModel: 'gemini-2.5-flash', publicBaseUrl: '' }, window.SITETOP_CONFIG || {});
+const G = window.SiteTopGenerator;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- ícones ---------- */
+const I = {
+  mark: '<svg viewBox="0 0 24 24" fill="none" stroke="#04122b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15l8-10 8 10"/><path d="M8 19h8"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>',
+  tablet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M11 18h2"/></svg>',
+  desktop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
+  ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  google: '<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'
+};
+
+/* ---------- armazenamento local seguro ---------- */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('sitetop:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('sitetop:' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem('sitetop:' + k); } catch (e) {} }
+};
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2));
+const slugify = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'meu-site';
+
+/* ---------- backend: Supabase (real) ou modo demonstração (local) ---------- */
+const USE_SUPABASE = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
+let sb = null;
+
+function loadScript(src) {
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Falha ao carregar ' + src)); document.head.appendChild(s); });
+}
+
+const LocalBackend = {
+  async init() { return LS.get('session', null); },
+  onChange() {},
+  async signUp(name, email, pass) {
+    const users = LS.get('users', {});
+    if (users[email]) throw new Error('Já existe uma conta com esse e-mail. Use a aba Entrar.');
+    users[email] = { name, pass: btoa(unescape(encodeURIComponent(pass))) }; LS.set('users', users);
+    const u = { id: 'local-' + slugify(email), email, name }; LS.set('session', u); return u;
+  },
+  async signIn(email, pass) {
+    const users = LS.get('users', {});
+    const u = users[email];
+    if (!u || u.pass !== btoa(unescape(encodeURIComponent(pass)))) throw new Error('E-mail ou senha incorretos.');
+    const s = { id: 'local-' + slugify(email), email, name: u.name }; LS.set('session', s); return s;
+  },
+  async google() {
+    const s = { id: 'local-google', email: 'demo@sitetop.app', name: 'Usuário Google (demo)' }; LS.set('session', s); return s;
+  },
+  async signOut() { LS.del('session'); },
+  async list(user) { return LS.get('projects:' + user.id, []).sort((a, b) => b.updated_at.localeCompare(a.updated_at)); },
+  async save(user, p) {
+    const all = LS.get('projects:' + user.id, []);
+    const i = all.findIndex(x => x.id === p.id); p.updated_at = new Date().toISOString();
+    if (i >= 0) all[i] = p; else all.push(p);
+    LS.set('projects:' + user.id, all); return p;
+  },
+  async remove(user, id) { LS.set('projects:' + user.id, LS.get('projects:' + user.id, []).filter(x => x.id !== id)); const pub = LS.get('published', {}); for (const k in pub) if (pub[k].project_id === id) delete pub[k]; LS.set('published', pub); },
+  async publish(user, p, slug, html) {
+    const pub = LS.get('published', {});
+    if (pub[slug] && pub[slug].project_id !== p.id) throw new Error('Esse endereço já está em uso. Escolha outro.');
+    for (const k in pub) if (pub[k].project_id === p.id && k !== slug) delete pub[k];
+    pub[slug] = { project_id: p.id, html, updated_at: new Date().toISOString() }; LS.set('published', pub);
+  },
+  async unpublish(user, p) { const pub = LS.get('published', {}); for (const k in pub) if (pub[k].project_id === p.id) delete pub[k]; LS.set('published', pub); }
+};
+
+const SupaBackend = {
+  async init() {
+    await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js');
+    sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
+    const { data } = await sb.auth.getSession();
+    return data.session ? this.toUser(data.session.user) : null;
+  },
+  toUser(u) { const m = u.user_metadata || {}; return { id: u.id, email: u.email, name: m.full_name || m.name || (u.email || '').split('@')[0], avatar: m.avatar_url || m.picture || '' }; },
+  onChange(cb) { sb.auth.onAuthStateChange((_e, s) => cb(s ? this.toUser(s.user) : null)); },
+  async signUp(name, email, pass) {
+    const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { full_name: name }, emailRedirectTo: location.origin + location.pathname } });
+    if (error) throw new Error(traduz(error.message));
+    if (!data.session) throw new Error('Conta criada! Confirme pelo link que enviamos para ' + email + ' e depois entre.');
+    return this.toUser(data.user);
+  },
+  async signIn(email, pass) {
+    const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+    if (error) throw new Error(traduz(error.message)); return this.toUser(data.user);
+  },
+  async google() {
+    const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+    if (error) throw new Error(traduz(error.message)); return null;
+  },
+  async signOut() { await sb.auth.signOut(); },
+  async list() {
+    const { data, error } = await sb.from('projects').select('*').order('updated_at', { ascending: false });
+    if (error) throw new Error(error.message); return data || [];
+  },
+  async save(user, p) {
+    p.updated_at = new Date().toISOString();
+    const row = { id: p.id, user_id: user.id, name: p.name, prompt: p.prompt, html: p.html, spec: p.spec || null, messages: p.messages, history: p.history || [], slug: p.slug || null, published: !!p.published, published_at: p.published_at || null, updated_at: p.updated_at };
+    const { error } = await sb.from('projects').upsert(row);
+    if (error) throw new Error(error.message); return p;
+  },
+  async remove(user, id) { await sb.from('published_sites').delete().eq('project_id', id); const { error } = await sb.from('projects').delete().eq('id', id); if (error) throw new Error(error.message); },
+  async publish(user, p, slug, html) {
+    const { data: taken } = await sb.from('published_sites').select('project_id').eq('slug', slug).maybeSingle();
+    if (taken && taken.project_id !== p.id) throw new Error('Esse endereço já está em uso. Escolha outro.');
+    await sb.from('published_sites').delete().eq('project_id', p.id).neq('slug', slug);
+    const { error } = await sb.from('published_sites').upsert({ slug, project_id: p.id, user_id: user.id, html, updated_at: new Date().toISOString() });
+    if (error) throw new Error(error.message);
+  },
+  async unpublish(user, p) { const { error } = await sb.from('published_sites').delete().eq('project_id', p.id); if (error) throw new Error(error.message); }
+};
+const API = USE_SUPABASE ? SupaBackend : LocalBackend;
+
+function traduz(m) {
+  const map = { 'Invalid login credentials': 'E-mail ou senha incorretos.', 'User already registered': 'Já existe uma conta com esse e-mail.', 'Email not confirmed': 'Confirme seu e-mail pelo link que enviamos antes de entrar.', 'Password should be at least 6 characters': 'A senha precisa ter pelo menos 6 caracteres.' };
+  return map[m] || m;
+}
+
+/* ---------- IA: Gemini, com modelos próprios como reserva ---------- */
+const settings = () => Object.assign({ geminiKey: CFG.geminiApiKey || '', model: CFG.geminiModel || 'gemini-2.5-flash' }, LS.get('settings', {}));
+const hasAI = () => !!settings().geminiKey;
+
+const SYS_CREATE = `Você é um web designer sênior brasileiro especializado em sites para profissionais liberais e pequenas empresas (psicólogos, clínicas, engenheiros, advogados etc.).
+Gere um site COMPLETO, moderno, elegante e responsivo em UM ÚNICO arquivo HTML, com todo o CSS dentro de <style>. Não use frameworks JS nem Tailwind. Pode usar Google Fonts.
+Regras:
+- Conteúdo 100% em português do Brasil, realista e persuasivo, específico para o negócio descrito. Nunca use lorem ipsum.
+- <title> e <meta name="description"> otimizados para SEO local (nome + profissão + cidade). Inclua <meta name="viewport">.
+- Estrutura: cabeçalho fixo com logo e menu (menu mobile funcional só com CSS ou JS mínimo), hero forte com chamada para ação de WhatsApp, sobre, serviços/especialidades, diferenciais ou números, depoimentos, perguntas frequentes, contato (telefone, endereço, horário) e rodapé.
+- Botão flutuante do WhatsApp usando https://wa.me/55NUMERO.
+- Imagens: use https://picsum.photos/seed/PALAVRA/LARGURA/ALTURA (troque PALAVRA por algo do tema) com alt descritivo.
+- Paleta coerente com o segmento, tipografia de qualidade, bom espaçamento, cantos e sombras suaves, animações discretas.
+- Se o pedido trouxer nome, cidade, telefone, cores ou registro profissional (CRP, CRM, CRO, CREA, OAB...), use exatamente.
+- NÃO inclua marca d'água, créditos de ferramenta ou "feito com".
+Responda SOMENTE com o código HTML, começando em <!DOCTYPE html> e terminando em </html>. Nada de markdown nem explicações.`;
+const SYS_EDIT = `Você é um web designer sênior. Você recebe o HTML atual de um site e um pedido de alteração.
+Aplique a alteração pedida com capricho, mantendo todo o resto do site igual (conteúdo, estilo, estrutura), a menos que o pedido diga o contrário.
+Responda SOMENTE com o HTML completo atualizado, começando em <!DOCTYPE html>. Nada de markdown nem explicações. Sem marca d'água.`;
+
+async function gemini(system, userText) {
+  const s = settings();
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(s.model) + ':generateContent';
+  const res = await fetch(url, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': s.geminiKey },
+    body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: userText }] }], generationConfig: { temperature: 0.8, maxOutputTokens: 32000 } })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const msg = (data.error && data.error.message) || ('HTTP ' + res.status);
+    if (res.status === 429) throw Object.assign(new Error('A cota gratuita do Gemini acabou por agora.'), { quota: true });
+    if (res.status === 400 && /API key/i.test(msg)) throw new Error('A chave do Gemini é inválida. Confira em Configurações.');
+    throw new Error('Gemini: ' + msg);
+  }
+  let text = ((data.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('');
+  text = text.replace(/^[\s\S]*?```(?:html)?\s*/i, m => (/```/.test(m) ? '' : m)).replace(/```\s*$/, '').trim();
+  const start = text.search(/<!DOCTYPE html|<html/i);
+  if (start > 0) text = text.slice(start);
+  const end = text.lastIndexOf('</html>');
+  if (end > 0) text = text.slice(0, end + 7);
+  if (!/<html|<body|<!DOCTYPE/i.test(text)) throw new Error('A IA não devolveu um site válido. Tente de novo.');
+  return text;
+}
+
+const titleOf = html => { const m = html.match(/<title>([^<]*)<\/title>/i); return m ? m[1].split(/\s[|–-]\s/)[0].trim() : ''; };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+async function aiCreate(prompt) {
+  if (hasAI()) {
+    try { const html = await gemini(SYS_CREATE, 'Crie o site para: ' + prompt); return { html, name: titleOf(html) || 'Novo site', spec: null, via: 'gemini' }; }
+    catch (e) { if (!e.quota) throw e; toast('Cota do Gemini esgotada. Usei os modelos do Site Top.'); }
+  }
+  await wait(2600);
+  const r = G.create(prompt); return { html: r.html, name: r.name, spec: r.spec, label: r.label, via: 'local' };
+}
+async function aiEdit(p, instruction) {
+  if (hasAI()) {
+    try { const html = await gemini(SYS_EDIT, 'PEDIDO DE ALTERAÇÃO: ' + instruction + '\n\nHTML ATUAL:\n' + p.html); return { html, via: 'gemini' }; }
+    catch (e) { if (!e.quota) throw e; toast('Cota do Gemini esgotada. Usei os modelos do Site Top.'); }
+  }
+  await wait(1400);
+  if (!p.spec) throw new Error('Para editar livremente este site, adicione sua chave do Gemini em Configurações.');
+  const r = G.edit(p.spec, instruction); return { html: r.html, spec: r.spec, via: 'local' };
+}
+
+/* ---------- estado ---------- */
+const S = { user: null, projects: [], view: 'landing', current: null, device: 'desktop', busy: false, pending: '', tab: 'preview', menu: false, q: '' };
+const root = $('#root');
+
+function toast(msg) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3600);
+}
+async function copy(text, input) {
+  try { await navigator.clipboard.writeText(text); toast('Link copiado'); }
+  catch (e) { if (input) { input.focus(); input.select(); } toast('Selecione o link e copie com Ctrl+C'); }
+}
+function publicUrl(slug) {
+  const base = CFG.publicBaseUrl || (location.origin + location.pathname.replace(/[^/]*$/, ''));
+  return base.replace(/\/?$/, '/') + 'site.html?s=' + encodeURIComponent(slug);
+}
+const ago = iso => { const d = (Date.now() - new Date(iso)) / 1000; if (d < 60) return 'agora'; if (d < 3600) return Math.floor(d / 60) + ' min atrás'; if (d < 86400) return Math.floor(d / 3600) + ' h atrás'; return new Date(iso).toLocaleDateString('pt-BR'); };
+
+/* ---------- views ---------- */
+const EXAMPLES = [
+  ['Psicóloga', 'Site para a psicóloga Dra. Helena Duarte em Campinas, atendimento presencial e online, foco em ansiedade e terapia de casal, cor verde.'],
+  ['Clínica odontológica', 'Site para a clínica odontológica "Sorriso Prime" em Belo Horizonte, implantes, clareamento e ortodontia, WhatsApp (31) 99888-1234.'],
+  ['Engenharia civil', 'Site para a empresa "Alves Engenharia" em Curitiba, projetos estruturais, laudos técnicos e gestão de obras, visual sério e moderno.'],
+  ['Advocacia', 'Site para o escritório "Moraes Advocacia" em Recife, direito de família, trabalhista e previdenciário, cor vinho e dourado.'],
+  ['Nutricionista', 'Site para a nutricionista "Nutri Carla Mendes" em Florianópolis, emagrecimento e nutrição esportiva, atendimento online.'],
+  ['Fisioterapia', 'Site para a clínica "Movimento Fisio" em Goiânia, pilates clínico, RPG e fisioterapia esportiva.']
+];
+
+function logo() { return `<a class="logo" href="#" data-act="home"><span class="logo-mark">${I.mark}</span>Site Top</a>`; }
+
+function vLanding() {
+  return `
+<div class="view">
+<header class="topbar"><div class="topbar-in">${logo()}
+  <nav class="topnav">${S.user ? `<button class="btn btn-primary" data-act="dash">Meus sites ${I.arrow}</button>` : `<button class="btn btn-quiet" data-act="login">Entrar</button><button class="btn btn-primary" data-act="signup">Criar conta grátis</button>`}</nav>
+</div></header>
+
+<section class="hero"><div class="container"><div class="hero-in">
+  <span class="eyebrow">Sites profissionais com IA</span>
+  <h1>Do pedido ao site do cliente <em>em segundos</em></h1>
+  <p class="sub">Descreva o negócio, veja o site pronto, ajuste conversando com a IA e publique com seu próprio link. Sem marca d'água e sem gastar créditos.</p>
+  <form class="composer" id="heroForm">
+    <label for="heroPrompt" class="hint" style="display:block;padding:2px 8px 0">Descreva o site</label>
+    <textarea id="heroPrompt" placeholder="Ex.: Site para a psicóloga Dra. Helena Duarte em Campinas, atendimento online, cor verde…">${esc(S.pending)}</textarea>
+    <div class="composer-bar">
+      <span class="composer-meta">${I.spark.replace('<svg', '<svg width="14" height="14"')} ${hasAI() ? 'Gemini conectado' : 'Gemini + modelos profissionais'}</span>
+      <button class="btn btn-primary" type="submit">Criar site ${I.arrow}</button>
+    </div>
+  </form>
+  <div class="chips">${EXAMPLES.map((e, i) => `<button class="chip" type="button" data-ex="${i}">${esc(e[0])}</button>`).join('')}</div>
+</div>
+
+<div class="showcase">
+  <div class="showcase-tabs" role="group" aria-label="Exemplos">${['psicologia', 'odonto', 'engenharia', 'advocacia'].map((k, i) => `<button type="button" data-show="${k}" aria-pressed="${i === 0}">${esc(G.niches.find(n => n.key === k).label)}</button>`).join('')}</div>
+  <div class="browser">
+    <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="showUrl">sitetop.app/s/dra-ana-ribeiro</span></div>
+    <div class="showcase-frame" id="showFrame"><iframe title="Exemplo de site gerado" tabindex="-1" sandbox="allow-same-origin"></iframe></div>
+  </div>
+</div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-head"><span class="eyebrow">Tudo o que você precisa</span><h2>Feito para quem vende sites para profissionais</h2><p>Mostre ao cliente uma amostra profissional na primeira reunião e feche o projeto na hora.</p></div>
+  <div class="features">
+    ${[[I.spark, 'Gera o site completo', 'Hero, sobre, serviços, depoimentos, dúvidas frequentes, contato e botão de WhatsApp, com textos do segmento.'],
+      [I.chat, 'Edita conversando', 'Peça "muda a cor para azul" ou "tira os depoimentos" e veja a mudança no preview na hora.'],
+      [I.phone, 'Pronto para celular', 'Confira o site no computador, tablet e celular antes de mostrar ao cliente.'],
+      [I.globe, 'Publica com seu link', 'Um clique e o site ganha endereço próprio para enviar ao cliente.'],
+      [I.search, 'Pronto para o Google', 'Título e descrição com SEO local e campo para o código do Google Search Console.'],
+      [I.shield, 'Sem marca d\'água', 'O site é do seu cliente. Nada de "feito com" no rodapé.']]
+      .map(f => `<div class="feature"><div class="ico">${f[0]}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('')}
+  </div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="container">
+  <div class="section-head"><span class="eyebrow">Como funciona</span><h2>Três passos até o link</h2></div>
+  <div class="steps">
+    <div class="step"><b>Passo 1</b><h3>Descreva o negócio</h3><p>Nome, profissão, cidade, WhatsApp e cores. Quanto mais detalhes, mais fiel fica.</p></div>
+    <div class="step"><b>Passo 2</b><h3>Ajuste com a IA</h3><p>Converse no chat para trocar textos, cores e seções até ficar do jeito do cliente.</p></div>
+    <div class="step"><b>Passo 3</b><h3>Publique e envie</h3><p>Escolha o endereço, publique e mande o link. Depois cadastre no Google.</p></div>
+  </div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="container">
+  <div class="section-head"><span class="eyebrow">Segmentos</span><h2>Modelos que já falam a língua do cliente</h2><p>Registro profissional, serviços típicos e chamadas certas para cada área.</p></div>
+  <div class="niches">${G.niches.filter(n => n.key !== 'geral').map(n => `<button class="niche" type="button" data-niche="${n.key}"><i style="background:${n.color}"></i>${esc(n.label)}</button>`).join('')}</div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="container">
+  <div class="cta-band"><h2>Sua próxima proposta já com o site pronto</h2><p>Crie a conta grátis e gere o primeiro site em menos de um minuto.</p><button class="btn btn-primary" data-act="${S.user ? 'dash' : 'signup'}">${S.user ? 'Ir para meus sites' : 'Começar agora'} ${I.arrow}</button></div>
+</div></section>
+
+<footer class="footer"><div class="container"><span>© ${new Date().getFullYear()} Site Top</span><span>Criador de sites profissionais com IA</span></div></footer>
+</div>`;
+}
+
+function vDash() {
+  const q = S.q.toLowerCase();
+  const list = S.projects.filter(p => !q || (p.name || '').toLowerCase().includes(q));
+  const first = (S.user.name || '').split(' ')[0];
+  return `
+<div class="view">
+${appTop()}
+<main class="dash">
+  <div class="dash-hello"><div><h1>Olá, ${esc(first)}</h1><p>Qual site vamos criar hoje?</p></div>
+    <div class="status-row">${USE_SUPABASE ? '<span class="pill pill-ok">Conta na nuvem</span>' : '<span class="pill pill-warn">Modo demonstração</span>'}${hasAI() ? '<span class="pill pill-ok">Gemini conectado</span>' : '<button class="pill pill-warn" style="border:0;cursor:pointer" data-act="settings">Conectar Gemini</button>'}</div>
+  </div>
+  <form class="composer" id="dashForm">
+    <label for="dashPrompt" class="hint" style="display:block;padding:2px 8px 0">Novo site</label>
+    <textarea id="dashPrompt" placeholder="Descreva o negócio: nome, profissão, cidade, WhatsApp, cores, serviços…">${esc(S.pending)}</textarea>
+    <div class="composer-bar"><div class="chips" style="margin:0;justify-content:flex-start">${EXAMPLES.slice(0, 4).map((e, i) => `<button class="chip" type="button" data-ex="${i}">${esc(e[0])}</button>`).join('')}</div>
+    <button class="btn btn-primary" type="submit">Criar site ${I.arrow}</button></div>
+  </form>
+  <div class="grid-head"><h2>Meus sites <span class="hint mono">${S.projects.length}</span></h2>
+    ${S.projects.length > 3 ? `<input class="input search" id="q" placeholder="Buscar site" value="${esc(S.q)}" aria-label="Buscar site">` : ''}</div>
+  ${S.projects.length ? `<div class="cards">${list.map(p => `
+    <button class="card" type="button" data-open="${p.id}">
+      <div class="thumb">${p.html ? `<iframe tabindex="-1" loading="lazy" sandbox="" title="${esc(p.name)}" data-thumb="${p.id}"></iframe>` : '<span class="empty">Sem conteúdo</span>'}</div>
+      <div class="card-body"><div><h3>${esc(p.name || 'Sem nome')}</h3><small>Editado ${ago(p.updated_at)}</small></div>${p.published ? '<span class="pill pill-ok">Publicado</span>' : '<span class="pill pill-draft">Rascunho</span>'}</div>
+    </button>`).join('')}</div>`
+  : `<div class="empty-state"><h3 style="margin-bottom:6px;color:var(--text)">Nenhum site ainda</h3><p style="margin:0">Descreva o primeiro negócio acima ou toque em um exemplo para começar.</p></div>`}
+</main>
+</div>`;
+}
+
+function appTop() {
+  const ini = (S.user.name || S.user.email || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  return `<header class="app-top">${logo()}
+  <div style="display:flex;gap:8px;align-items:center;position:relative">
+    <button class="btn btn-quiet hide-sm" data-act="settings">${I.gear} Configurações</button>
+    <button class="avatar" data-act="menu" aria-label="Conta" aria-expanded="${S.menu}">${S.user.avatar ? `<img src="${esc(S.user.avatar)}" alt="">` : esc(ini)}</button>
+    ${S.menu ? `<div class="menu" role="menu"><div class="who"><b>${esc(S.user.name)}</b><small>${esc(S.user.email)}</small></div>
+      <button data-act="dash">${I.desktop} Meus sites</button><button data-act="settings">${I.gear} Configurações</button><button data-act="logout">${I.out} Sair</button></div>` : ''}
+  </div></header>`;
+}
+
+function vEditor() {
+  const p = S.current;
+  const msgs = (p.messages || []).map(m => m.role === 'user'
+    ? `<div class="msg user">${esc(m.text)}</div>`
+    : `<div class="msg ai${m.error ? ' err' : ''}"><span class="logo-mark">${I.mark}</span><p>${esc(m.text)}</p></div>`).join('');
+  const sugs = ['Muda a cor para azul', 'Remove os depoimentos', 'Fundo escuro', 'Troca o WhatsApp para (11) 91234-5678', 'Muda o nome para "…"'];
+  return `
+<div class="editor">
+  <header class="ed-top">
+    <button class="btn btn-quiet" data-act="dash" aria-label="Voltar para meus sites">${I.back}</button>
+    <input class="ed-name" id="pname" value="${esc(p.name)}" aria-label="Nome do projeto">
+    <div class="seg mob-tabs" role="group" aria-label="Painel"><button data-tab="chat" aria-pressed="${S.tab === 'chat'}">${I.chat}</button><button data-tab="preview" aria-pressed="${S.tab === 'preview'}">${I.desktop}</button></div>
+    <span class="spacer"></span>
+    <div class="seg devices" role="group" aria-label="Dispositivo">${[['desktop', 'Computador'], ['tablet', 'Tablet'], ['mobile', 'Celular']].map(d => `<button data-device="${d[0]}" aria-pressed="${S.device === d[0]}" title="${d[1]}" aria-label="${d[1]}">${I[d[0] === 'mobile' ? 'phone' : d[0]]}</button>`).join('')}</div>
+    <button class="btn btn-quiet hide-sm" data-act="undo" ${(p.history || []).length && !S.busy ? '' : 'disabled'} title="Desfazer última alteração">${I.undo}</button>
+    <button class="btn btn-quiet hide-sm" data-act="delete" title="Excluir projeto" aria-label="Excluir projeto">${I.trash}</button>
+    <button class="btn btn-primary" data-act="publish" ${p.html && !S.busy ? '' : 'disabled'}>${I.globe} ${p.published ? 'Publicado' : 'Publicar'}</button>
+  </header>
+  <div class="ed-main" data-tab="${S.tab}">
+    <aside class="chat">
+      <div class="msgs" id="msgs">${msgs}${S.busy ? `<div class="msg ai"><span class="logo-mark">${I.mark}</span><span class="typing"><i></i><i></i><i></i></span></div>` : ''}</div>
+      <form class="chat-in" id="chatForm">
+        <div class="sugs">${sugs.map(s => `<button type="button" class="chip" data-sug="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+        <div class="chat-box"><label for="chatText" class="hint" style="position:absolute;left:-9999px">Pedir alteração</label>
+          <textarea id="chatText" placeholder="Peça uma alteração…" ${S.busy ? 'disabled' : ''}></textarea>
+          <div class="chat-row"><span class="hint">${hasAI() ? 'Gemini' : 'Modelos Site Top'} · Enter envia</span><button class="btn btn-primary" style="padding:8px 10px" type="submit" aria-label="Enviar" ${S.busy ? 'disabled' : ''}>${I.up}</button></div>
+        </div>
+      </form>
+    </aside>
+    <section class="stage">
+      <div class="frame" data-device="${S.device}"><iframe id="preview" title="Preview do site" sandbox="allow-scripts allow-popups allow-forms allow-same-origin"></iframe></div>
+      ${S.busy && !p.html ? `<div class="building"><div class="build-card"><h3>Criando o site…</h3><div class="bar"><span></span></div>
+        ${['Entendendo o negócio', 'Montando o layout', 'Escrevendo os textos', 'Ajustando para celular'].map((t, i) => `<div class="bstep" data-bs="${i}"><i></i>${t}</div>`).join('')}</div></div>` : ''}
+    </section>
+  </div>
+</div>`;
+}
+
+/* ---------- modais ---------- */
+function modal(html, cls = '') {
+  closeModal();
+  const o = document.createElement('div'); o.className = 'overlay'; o.id = 'overlay';
+  o.innerHTML = `<div class="modal ${cls}" role="dialog" aria-modal="true">${html}</div>`;
+  o.addEventListener('mousedown', e => { if (e.target === o) closeModal(); });
+  document.body.appendChild(o);
+  const f = o.querySelector('input,textarea,button:not(.modal-x)'); if (f) setTimeout(() => f.focus(), 30);
+  return o;
+}
+function closeModal() { const o = $('#overlay'); if (o) o.remove(); }
+const xBtn = `<button class="btn btn-quiet modal-x" data-close aria-label="Fechar">✕</button>`;
+
+function authModal(mode) {
+  const signup = mode === 'signup';
+  const o = modal(`${xBtn}
+    <h2>${signup ? 'Crie sua conta' : 'Bem-vindo de volta'}</h2>
+    <p class="lead">${signup ? 'Comece a criar sites profissionais agora.' : 'Entre para acessar seus sites.'}</p>
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="${!signup}" data-mode="login">Entrar</button><button role="tab" aria-selected="${signup}" data-mode="signup">Criar conta</button></div>
+    <button class="google-btn" id="gBtn" type="button">${I.google} Continuar com Google</button>
+    <div class="divider">ou com e-mail</div>
+    <form class="stack" id="authForm" novalidate>
+      ${signup ? `<div class="field"><label for="aName">Nome</label><input class="input" id="aName" autocomplete="name" placeholder="Seu nome" required></div>` : ''}
+      <div class="field"><label for="aEmail">E-mail</label><input class="input" id="aEmail" type="email" autocomplete="email" placeholder="voce@email.com" required></div>
+      <div class="field"><label for="aPass">Senha</label><input class="input" id="aPass" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" placeholder="Mínimo 6 caracteres" required></div>
+      <div class="form-err" id="aErr" role="alert"></div>
+      <button class="btn btn-primary" type="submit" style="width:100%;padding:12px">${signup ? 'Criar conta' : 'Entrar'}</button>
+    </form>
+    ${USE_SUPABASE ? '' : `<p class="note" style="margin-top:16px"><b>Modo demonstração.</b> Contas e sites ficam salvos só neste navegador. Para login Google real e sites na nuvem, configure o Supabase em config.js (veja o README).</p>`}`);
+  o.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => authModal(b.dataset.mode));
+  $('#gBtn', o).onclick = async () => {
+    try { const u = await API.google(); if (u) { closeModal(); onLogin(u); } }
+    catch (e) { $('#aErr', o).textContent = e.message; }
+  };
+  $('#authForm', o).onsubmit = async e => {
+    e.preventDefault();
+    const email = $('#aEmail', o).value.trim().toLowerCase(), pass = $('#aPass', o).value, name = signup ? $('#aName', o).value.trim() : '';
+    const err = $('#aErr', o);
+    if (signup && !name) return err.textContent = 'Informe seu nome.';
+    if (!/^\S+@\S+\.\S+$/.test(email)) return err.textContent = 'Informe um e-mail válido.';
+    if (pass.length < 6) return err.textContent = 'A senha precisa ter pelo menos 6 caracteres.';
+    const btn = e.submitter || $('button[type=submit]', o); btn.disabled = true; err.textContent = '';
+    try { const u = signup ? await API.signUp(name, email, pass) : await API.signIn(email, pass); closeModal(); onLogin(u); }
+    catch (ex) { err.textContent = ex.message; btn.disabled = false; }
+  };
+}
+
+function settingsModal() {
+  const s = settings();
+  const o = modal(`${xBtn}
+    <h2>Configurações</h2><p class="lead">Conecte a IA do Google para gerar sites livres, sem gastar créditos pagos.</p>
+    <form class="stack" id="setForm">
+      <div class="field"><label for="sKey">Chave da API do Gemini</label><input class="input mono" id="sKey" type="password" value="${esc(s.geminiKey)}" placeholder="AIza…" autocomplete="off">
+        <span class="hint">Crie grátis em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Fica salva só neste navegador.</span></div>
+      <div class="field"><label for="sModel">Modelo</label><select class="input" id="sModel">${['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash', 'gemini-flash-latest'].map(m => `<option ${m === s.model ? 'selected' : ''}>${m}</option>`).join('')}</select>
+        <span class="hint">O Flash é rápido e tem a maior cota grátis. O Pro capricha mais, com cota menor.</span></div>
+      <div class="field"><label>Conta e banco de dados</label><div>${USE_SUPABASE ? '<span class="pill pill-ok">Supabase conectado</span>' : '<span class="pill pill-warn">Modo demonstração (dados só neste navegador)</span>'}</div></div>
+      <p class="hint" style="margin:0">Sem chave, o Site Top usa os modelos profissionais próprios. Eles funcionam ilimitados e aceitam pedidos de cor, nome, cidade, WhatsApp, tema escuro e remoção de seções.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" type="submit">Salvar</button></div>
+    </form>`);
+  $('#setForm', o).onsubmit = e => {
+    e.preventDefault();
+    LS.set('settings', { geminiKey: $('#sKey', o).value.trim(), model: $('#sModel', o).value });
+    closeModal(); toast('Configurações salvas'); render();
+  };
+}
+
+function publishModal() {
+  const p = S.current;
+  const slug = p.slug || slugify(p.name);
+  const o = modal(`${xBtn}
+    <h2>${p.published ? 'Site publicado' : 'Publicar site'}</h2>
+    <p class="lead">${p.published ? 'Seu site está no ar. Republique para enviar as últimas alterações.' : 'Escolha o endereço e publique. O link fica pronto para enviar.'}</p>
+    <form class="stack" id="pubForm">
+      <div class="field"><label for="pSlug">Endereço do site</label><input class="input mono" id="pSlug" value="${esc(slug)}" maxlength="48" required>
+        <span class="hint mono" id="pPrev" style="word-break:break-all">${esc(publicUrl(slug))}</span></div>
+      <div class="field"><label for="pGsc">Código de verificação do Google <span class="hint">(opcional)</span></label><input class="input mono" id="pGsc" value="${esc(p.gsc || '')}" placeholder="Cole a meta tag ou só o código">
+        <span class="hint">Vem do Google Search Console, no método "Tag HTML".</span></div>
+      <div class="form-err" id="pErr" role="alert"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+        ${p.published ? `<button type="button" class="btn btn-ghost" id="unpub">Despublicar</button>` : ''}
+        <button class="btn btn-primary" type="submit">${I.globe} ${p.published ? 'Atualizar publicação' : 'Publicar agora'}</button></div>
+    </form>
+    <div id="pubDone"></div>`, 'wide');
+  const slugIn = $('#pSlug', o);
+  slugIn.oninput = () => { $('#pPrev', o).textContent = publicUrl(slugify(slugIn.value)); };
+  if (p.published) showDone(o, p.slug);
+  $('#pubForm', o).onsubmit = async e => {
+    e.preventDefault();
+    const s = slugify(slugIn.value); slugIn.value = s;
+    const raw = $('#pGsc', o).value.trim(); const m = raw.match(/content=["']([^"']+)["']/); const gsc = m ? m[1] : raw;
+    let html = p.html;
+    if (gsc) html = html.replace(/<meta name="google-site-verification"[^>]*>\s*/i, '').replace(/<head([^>]*)>/i, `<head$1>\n<meta name="google-site-verification" content="${esc(gsc)}">`);
+    const btn = e.submitter || $('button[type=submit]', o); btn.disabled = true; $('#pErr', o).textContent = '';
+    try {
+      await API.publish(S.user, p, s, html);
+      Object.assign(p, { slug: s, published: true, published_at: new Date().toISOString(), gsc });
+      await API.save(S.user, p); syncList();
+      showDone(o, s); toast('Site publicado'); renderTopOnly();
+    } catch (ex) { $('#pErr', o).textContent = ex.message; }
+    btn.disabled = false;
+  };
+  const un = $('#unpub', o);
+  if (un) un.onclick = async () => {
+    try { await API.unpublish(S.user, p); p.published = false; await API.save(S.user, p); syncList(); closeModal(); toast('Site despublicado'); render(); }
+    catch (ex) { $('#pErr', o).textContent = ex.message; }
+  };
+}
+function showDone(o, slug) {
+  const url = publicUrl(slug);
+  $('#pubDone', o).innerHTML = `
+    <div class="divider">link do site</div>
+    <div class="copy-row"><input class="input" id="pUrl" value="${esc(url)}" readonly aria-label="Link do site"><button class="btn btn-ghost" type="button" id="pCopy">Copiar</button><a class="btn btn-ghost" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Abrir site">${I.ext}</a></div>
+    ${USE_SUPABASE ? '' : '<p class="note" style="margin-top:12px"><b>Modo demonstração.</b> O link abre só neste navegador. Com o Supabase configurado, qualquer pessoa acessa.</p>'}
+    <div class="divider">cadastrar no Google</div>
+    <ol class="steps-list">
+      <li>Abra o <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a> e clique em <b>Adicionar propriedade → Prefixo do URL</b>.</li>
+      <li>Cole o link acima. Em <b>Tag HTML</b>, copie o código, cole no campo de verificação aqui e clique em <b>Atualizar publicação</b>.</li>
+      <li>Volte ao Google, clique em <b>Verificar</b> e depois use <b>Inspeção de URL → Solicitar indexação</b>.</li>
+    </ol>`;
+  $('#pCopy', o).onclick = () => copy(url, $('#pUrl', o));
+}
+
+function confirmModal(title, text, okLabel, onOk) {
+  const o = modal(`<h2>${esc(title)}</h2><p class="lead">${esc(text)}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" id="okBtn" style="background:var(--err);color:#fff">${esc(okLabel)}</button></div>`);
+  $('#okBtn', o).onclick = async () => { closeModal(); await onOk(); };
+}
+
+/* ---------- ações ---------- */
+function syncList() { const i = S.projects.findIndex(x => x.id === S.current.id); if (i >= 0) S.projects[i] = S.current; else S.projects.unshift(S.current); S.projects.sort((a, b) => b.updated_at.localeCompare(a.updated_at)); }
+
+async function onLogin(u) {
+  S.user = u; S.menu = false;
+  try { S.projects = await API.list(u); } catch (e) { S.projects = []; toast('Não consegui carregar seus sites: ' + e.message); }
+  const pending = S.pending || LS.get('pending', '');
+  LS.del('pending');
+  if (pending) { S.pending = ''; createProject(pending); } else go('dash');
+  if (u) toast('Olá, ' + (u.name || '').split(' ')[0]);
+}
+
+function startCreate(prompt) {
+  prompt = prompt.trim();
+  if (prompt.length < 8) return toast('Descreva um pouco mais o negócio: profissão, nome e cidade.');
+  if (!S.user) { S.pending = prompt; LS.set('pending', prompt); return authModal('signup'); }
+  createProject(prompt);
+}
+
+async function createProject(prompt) {
+  const p = { id: uid(), name: 'Novo site', prompt, html: '', spec: null, messages: [{ role: 'user', text: prompt }], history: [], published: false, created_at: new Date().toISOString(), updated_at: new Date().toISOString() };
+  S.current = p; S.busy = true; S.tab = 'preview'; go('editor');
+  const steps = [...document.querySelectorAll('.bstep')]; let k = 0;
+  const tick = setInterval(() => { steps.forEach((s, i) => { s.className = 'bstep' + (i < k ? ' done' : i === k ? ' on' : ''); }); if (k < steps.length - 1) k++; }, 650);
+  steps[0] && (steps[0].className = 'bstep on');
+  try {
+    const r = await aiCreate(prompt);
+    Object.assign(p, { html: r.html, name: r.name || 'Novo site', spec: r.spec });
+    p.messages.push({ role: 'ai', text: `Pronto! Criei o site de ${p.name}${r.label ? ' (' + r.label + ')' : ''} com hero, sobre, serviços, depoimentos, dúvidas e contato com WhatsApp. Confira no preview e me peça qualquer ajuste.` });
+  } catch (e) {
+    p.messages.push({ role: 'ai', text: e.message, error: true });
+  }
+  clearInterval(tick);
+  S.busy = false;
+  if (p.html) { try { await API.save(S.user, p); syncList(); } catch (e) { toast('Não consegui salvar: ' + e.message); } }
+  if (S.current === p) render();
+}
+
+async function sendEdit(text) {
+  const p = S.current; text = text.trim(); if (!text || S.busy) return;
+  if (!p.html) { p.messages.push({ role: 'user', text }); return createProjectRetry(p, text); }
+  p.messages.push({ role: 'user', text }); S.busy = true; render();
+  try {
+    const r = await aiEdit(p, text);
+    p.history = (p.history || []).concat([{ html: p.html, spec: p.spec }]).slice(-10);
+    p.html = r.html; if (r.spec) p.spec = r.spec;
+    p.messages.push({ role: 'ai', text: r.via === 'gemini' ? 'Feito! Apliquei a alteração. Quer mudar mais alguma coisa?' : describeLocal(text) });
+    await API.save(S.user, p); syncList();
+  } catch (e) { p.messages.push({ role: 'ai', text: e.message, error: true }); }
+  S.busy = false; if (S.current === p) render();
+}
+async function createProjectRetry(p, text) { S.projects = S.projects.filter(x => x.id !== p.id); createProject(text); }
+
+function describeLocal(t) {
+  const parts = [];
+  if (/cor|azul|verde|roxo|rosa|vermelh|laranja|dourad|vinho|preto|marrom|lil[aá]s|turquesa|terracota|#[0-9a-f]{6}/i.test(t)) parts.push('troquei a cor principal');
+  if (/remov|tir|sem\b|exclu|apag/i.test(t)) parts.push('removi a seção pedida');
+  if (/adicion|coloc|inclu|volt/i.test(t)) parts.push('incluí a seção pedida');
+  if (/escur|clar|branc/i.test(t)) parts.push('ajustei o tema');
+  if (/nome|chamad|["“]/i.test(t)) parts.push('atualizei o nome');
+  if (/whats|telefone|\d{4}/i.test(t)) parts.push('atualizei o WhatsApp');
+  if (/cidade|\bem\s+[A-Z]/.test(t)) parts.push('atualizei a cidade');
+  if (/t[ií]tulo/i.test(t)) parts.push('mudei o título principal');
+  return parts.length ? 'Feito: ' + parts.join(', ') + '.' : 'Entendi o pedido, mas os modelos do Site Top só ajustam cor, nome, cidade, WhatsApp, tema e seções. Para alterações livres, conecte o Gemini em Configurações.';
+}
+
+/* ---------- render ---------- */
+function go(view) { S.view = view; S.menu = false; render(); window.scrollTo(0, 0); }
+
+function render() {
+  const keepChat = $('#chatText') ? $('#chatText').value : '';
+  root.innerHTML = S.view === 'landing' ? vLanding() : S.view === 'dash' ? vDash() : vEditor();
+  document.title = S.view === 'editor' && S.current ? S.current.name + ' · Site Top' : 'Site Top';
+  if (S.view === 'landing') mountShowcase('psicologia');
+  if (S.view === 'dash') {
+    root.querySelectorAll('[data-thumb]').forEach(f => { const p = S.projects.find(x => x.id === f.dataset.thumb); f.srcdoc = p.html; fitScale(f, 1280); });
+  }
+  if (S.view === 'editor') {
+    const f = $('#preview'); if (f && S.current.html) f.srcdoc = S.current.html;
+    const m = $('#msgs'); if (m) m.scrollTop = m.scrollHeight;
+    const c = $('#chatText'); if (c) { c.value = keepChat; }
+  }
+}
+function renderTopOnly() { if (S.view === 'editor') { const b = root.querySelector('[data-act="publish"]'); if (b) b.innerHTML = I.globe + ' Publicado'; } }
+
+function fitScale(iframe, w) {
+  const box = iframe.parentElement;
+  const apply = () => { const s = box.clientWidth / w; iframe.style.transform = `scale(${s})`; iframe.style.height = (box.clientHeight / s) + 'px'; };
+  apply();
+  if (window.ResizeObserver) new ResizeObserver(apply).observe(box);
+}
+function mountShowcase(key) {
+  const f = $('#showFrame iframe'); if (!f) return;
+  const n = G.niches.find(x => x.key === key);
+  f.srcdoc = G.build({ niche: key, exclude: [] });
+  $('#showUrl').textContent = 'sitetop.app/s/' + slugify(n.name);
+  root.querySelectorAll('[data-show]').forEach(b => b.setAttribute('aria-pressed', b.dataset.show === key));
+  fitScale(f, 1280);
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-act],[data-ex],[data-show],[data-niche],[data-open],[data-device],[data-tab],[data-sug],[data-close]');
+  if (!t) { if (S.menu && !e.target.closest('.menu')) { S.menu = false; render(); } return; }
+  if (t.hasAttribute('data-close')) return closeModal();
+  if (t.dataset.ex != null) {
+    const ta = $('#heroPrompt') || $('#dashPrompt'); if (ta) { ta.value = EXAMPLES[+t.dataset.ex][1]; ta.focus(); } return;
+  }
+  if (t.dataset.show) return mountShowcase(t.dataset.show);
+  if (t.dataset.niche) {
+    const n = G.niches.find(x => x.key === t.dataset.niche);
+    const ex = EXAMPLES.find(x => n.re.test(x[1]));
+    const ta = $('#heroPrompt'); if (ta) { ta.value = ex ? ex[1] : `Site para ${n.label.toLowerCase()} "${n.name}" em São Paulo.`; ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); ta.focus({ preventScroll: true }); }
+    return;
+  }
+  if (t.dataset.open) { S.current = S.projects.find(p => p.id === t.dataset.open); S.tab = 'preview'; return go('editor'); }
+  if (t.dataset.device) { S.device = t.dataset.device; const fr = $('.frame'); if (fr) fr.dataset.device = S.device; root.querySelectorAll('[data-device]').forEach(b => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', b.dataset.device === S.device); }); return; }
+  if (t.dataset.tab) { S.tab = t.dataset.tab; return render(); }
+  if (t.dataset.sug) { const c = $('#chatText'); if (c) { c.value = t.dataset.sug.replace('"…"', '"'); c.focus(); } return; }
+  e.preventDefault();
+  switch (t.dataset.act) {
+    case 'home': return go(S.user && S.view !== 'landing' ? 'dash' : 'landing');
+    case 'login': return authModal('login');
+    case 'signup': return authModal('signup');
+    case 'dash': return go('dash');
+    case 'settings': S.menu = false; if (S.view !== 'editor') render(); return settingsModal();
+    case 'menu': S.menu = !S.menu; return render();
+    case 'logout': await API.signOut(); S.user = null; S.projects = []; S.current = null; toast('Você saiu da conta'); return go('landing');
+    case 'publish': return publishModal();
+    case 'undo': {
+      const p = S.current; const h = (p.history || []).pop(); if (!h) return;
+      p.html = h.html; p.spec = h.spec; p.messages.push({ role: 'ai', text: 'Desfiz a última alteração.' });
+      await API.save(S.user, p); syncList(); return render();
+    }
+    case 'delete': return confirmModal('Excluir este site?', 'O projeto e a versão publicada serão apagados. Não dá para desfazer.', 'Excluir', async () => {
+      await API.remove(S.user, S.current.id); S.projects = S.projects.filter(x => x.id !== S.current.id); S.current = null; toast('Site excluído'); go('dash');
+    });
+  }
+});
+
+document.addEventListener('submit', e => {
+  if (e.target.id === 'heroForm') { e.preventDefault(); startCreate($('#heroPrompt').value); }
+  if (e.target.id === 'dashForm') { e.preventDefault(); startCreate($('#dashPrompt').value); }
+  if (e.target.id === 'chatForm') { e.preventDefault(); const c = $('#chatText'); const v = c.value; c.value = ''; sendEdit(v); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); if (S.menu) { S.menu = false; render(); } }
+  if (e.key === 'Enter' && !e.shiftKey && e.target.matches('#chatText,#heroPrompt,#dashPrompt')) { e.preventDefault(); e.target.form.requestSubmit(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { S.q = e.target.value; const pos = e.target.selectionStart; render(); const q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); }
+});
+document.addEventListener('change', async e => {
+  if (e.target.id === 'pname' && S.current) { S.current.name = e.target.value.trim() || 'Sem nome'; try { await API.save(S.user, S.current); syncList(); toast('Nome salvo'); } catch (ex) { toast(ex.message); } }
+});
+
+/* ---------- início ---------- */
+(async function boot() {
+  try {
+    const u = await API.init();
+    if (USE_SUPABASE) API.onChange(nu => { if (nu && !S.user) onLogin(nu); });
+    if (u) { await onLogin(u); return; }
+  } catch (e) { toast('Erro ao conectar: ' + e.message); }
+  render();
+})();
+})();
+</script>
+</body>
+</html>

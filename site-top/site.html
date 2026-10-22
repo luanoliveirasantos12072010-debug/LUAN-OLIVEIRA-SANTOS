@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carregando…</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#060f22;color:#93a6c9;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px}h1{color:#eaf0fb;font-size:22px}</style>
+</head>
+<body>
+<p id="msg">Carregando…</p>
+<script src="config.js"></script>
+<script>
+(async function () {
+  var CFG = window.SITETOP_CONFIG || {};
+  var params = new URLSearchParams(location.search);
+  var slug = params.get('s') || (location.pathname.match(/\/s\/([a-z0-9-]+)/) || [])[1];
+  function show(html) { document.open(); document.write(html); document.close(); }
+  function notFound() {
+    document.title = 'Site não encontrado';
+    document.getElementById('msg').outerHTML = '<div><h1>Site não encontrado</h1><p>Confira o endereço ou peça um novo link a quem enviou.</p></div>';
+  }
+  if (!slug) return notFound();
+  if (CFG.supabaseUrl && CFG.supabaseAnonKey) {
+    try {
+      var r = await fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/published_sites?select=html&slug=eq.' + encodeURIComponent(slug), {
+        headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + CFG.supabaseAnonKey }
+      });
+      var rows = await r.json();
+      if (rows && rows[0]) return show(rows[0].html);
+    } catch (e) {}
+    return notFound();
+  }
+  try {
+    var pub = JSON.parse(localStorage.getItem('sitetop:published') || '{}');
+    if (pub[slug]) return show(pub[slug].html);
+  } catch (e) {}
+  notFound();
+})();
+</script>
+</body>
+</html>
