@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit Completo de Alfabetização — Seu filho lendo com fluência</title>
+<meta name="description" content="Kit com atividades prontas para imprimir que ajudam crianças de 4 a 8 anos a aprender a ler com 10 minutinhos por dia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#1a6fd1; --azul-claro:#e3efff;
+    --verde:#3a9b2f; --verde-escuro:#2c7a23; --verde-claro:#e3f6df;
+    --laranja:#f57c00; --laranja-escuro:#c96400; --laranja-claro:#fff1e0;
+    --amarelo-claro:#fff6d6; --creme:#fff4ea; --creme2:#fdf8f4;
+    --texto:#1f1f1f; --cinza:#6b6b6b; --borda:#eadfd5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Nunito',system-ui,sans-serif;color:var(--texto);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  h1,h2,h3,.f{font-family:'Fredoka',system-ui,sans-serif;line-height:1.15}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  section{padding:56px 0}
+  .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:99px;margin-bottom:14px}
+  .tag.azul{background:var(--azul-claro);color:var(--azul)}
+  .tag.verde{background:var(--verde-claro);color:var(--verde-escuro)}
+  .tag.amarelo{background:var(--amarelo-claro);color:#a07800}
+  .center{text-align:center}
+  h2{font-size:clamp(26px,6vw,36px);margin-bottom:12px}
+  .sub{color:var(--cinza);font-size:17px;max-width:600px;margin:0 auto}
+  .destaque-azul{color:var(--azul)}
+  .destaque-laranja{color:var(--laranja)}
+
+  /* espaço de imagem: aparece a etiqueta enquanto a foto não for colocada */
+  .ph{position:relative;border-radius:16px;overflow:hidden;background:#fff}
+  .ph.vazio{background:repeating-linear-gradient(45deg,#f6efe8,#f6efe8 12px,#fbf6f1 12px,#fbf6f1 24px);border:2px dashed #d9c7b6;min-height:var(--h,220px);display:flex;align-items:center;justify-content:center;padding:16px}
+  .ph.vazio::after{content:attr(data-label);font-weight:800;color:#a08770;font-size:14px;text-align:center}
+
+  /* topo */
+  .topbar{background:var(--azul);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:9px 12px}
+
+  /* hero */
+  .hero{background:linear-gradient(160deg,#eef8e8 0%,#fff6ee 45%,#ffeedd 100%);padding:28px 0 48px;text-align:center}
+  .logo{width:120px;margin:0 auto 14px;--h:70px}
+  .selo-top{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--cinza);box-shadow:0 4px 14px rgba(0,0,0,.06);margin-bottom:18px}
+  .hero h1{font-size:clamp(32px,8.5vw,52px);margin-bottom:16px}
+  .hero h1 .marca{color:var(--azul);background:linear-gradient(transparent 60%,#ffe69a 60%);padding:0 4px}
+  .hero .sub{margin-bottom:26px}
+  .hero-img{max-width:440px;margin:0 auto 16px;box-shadow:0 18px 40px rgba(26,111,209,.18);--h:380px}
+  .estrelas{color:var(--azul);font-size:18px;letter-spacing:2px}
+  .nota{font-size:14px;color:var(--cinza);letter-spacing:0;font-family:Nunito,sans-serif}
+
+  /* botões */
+  .btn{display:block;width:100%;max-width:460px;margin:22px auto 0;padding:18px 20px;border-radius:99px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;color:#fff;text-decoration:none;text-align:center;transition:transform .15s}
+  .btn:active{transform:translateY(3px)}
+  .btn.verde{background:var(--verde);box-shadow:0 6px 0 var(--verde-escuro),0 12px 24px rgba(58,155,47,.3)}
+  .btn.laranja{background:var(--laranja);box-shadow:0 6px 0 var(--laranja-escuro),0 12px 24px rgba(245,124,0,.3)}
+  .pulse{animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  .mini{font-size:13px;color:var(--cinza);margin-top:12px;text-align:center}
+
+  /* dores */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+  .dor{border-radius:16px;padding:18px;text-align:left}
+  .dor .emo{font-size:26px;margin-bottom:8px}
+  .dor h3{font-size:17px;margin-bottom:6px}
+  .dor p{font-size:14px;color:#555}
+  .c1{background:var(--azul-claro)}.c2{background:var(--verde-claro)}.c3{background:var(--amarelo-claro)}.c4{background:var(--laranja-claro)}
+  .calma{margin-top:24px;font-size:16px;color:#555}
+
+  /* solução */
+  .sol{background:var(--creme2)}
+  .carrossel{position:relative;margin:22px auto 0;max-width:520px}
+  .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;border-radius:16px}
+  .slides::-webkit-scrollbar{display:none}
+  .slides .ph{flex:0 0 100%;scroll-snap-align:center;--h:420px}
+  .seta{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);font-size:20px;cursor:pointer;color:var(--azul)}
+  .seta.esq{left:-8px}.seta.dir{right:-8px}
+  .pontos{display:flex;justify-content:center;gap:6px;margin-top:12px}
+  .pontos span{width:8px;height:8px;border-radius:50%;background:#d8cfc6}
+  .pontos span.on{background:var(--azul);width:20px;border-radius:4px}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .chip{background:#fff;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,.04)}
+  .chip i{color:var(--azul);font-style:normal}
+
+  /* bônus */
+  .bonus-sec{background:#fde8cf}
+  .bonus{background:#fff;border-radius:16px;padding:12px;position:relative;text-align:left;border:2px dashed #f2d6b3}
+  .bonus .selo{position:absolute;top:-10px;left:12px;background:var(--azul);color:#fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;z-index:2}
+  .bonus .ph{--h:200px;margin-bottom:10px;background:#fdf8f4}
+  .bonus h3{font-size:16px}
+  .bonus p{font-size:13px;color:var(--cinza);margin:2px 0 6px}
+  .bonus .preco{font-size:13px;font-weight:800}
+  .bonus .preco s{color:var(--azul);font-weight:700}
+  .bonus .preco b{color:var(--verde)}
+  .total{background:#fff;border-radius:16px;padding:16px;text-align:center;margin-top:18px;border:2px dashed #f2d6b3}
+  .total s{color:var(--cinza)}
+  .total .gratis{font-family:'Fredoka';font-size:22px;color:var(--azul)}
+
+  /* benefícios */
+  .ben{background:linear-gradient(#fff6ee,#fff)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+  .b{background:#fff;border-radius:14px;padding:18px 8px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.05);font-weight:800;font-size:14px}
+  .b .ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:22px}
+
+  /* passos */
+  .passo{display:flex;gap:16px;align-items:center;border-radius:16px;padding:18px;margin-top:12px;text-align:left}
+  .passo .n{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(255,255,255,.7)}
+  .passo h3{font-size:19px;text-transform:uppercase}
+  .passo p{font-size:14px;color:#555}
+  .p1{background:var(--laranja-claro)}.p1 h3{color:var(--laranja)}
+  .p2{background:var(--amarelo-claro)}.p2 h3{color:#c49200}
+  .p3{background:var(--verde-claro)}.p3 h3{color:var(--verde)}
+  .p4{background:var(--azul-claro)}.p4 h3{color:var(--azul)}
+
+  /* depoimentos */
+  .depo-sec{background:var(--creme)}
+  .depos{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 12px;margin:24px -18px 0;scrollbar-width:none}
+  .depos::-webkit-scrollbar{display:none}
+  .depos .ph{flex:0 0 72%;max-width:280px;scroll-snap-align:center;border:6px solid #fff;border-radius:26px;box-shadow:0 8px 22px rgba(0,0,0,.1);--h:460px}
+  .arraste{font-size:13px;color:var(--cinza);margin-top:6px}
+
+  /* ofertas */
+  .ofertas{background:var(--creme2)}
+  .card{background:#fff;border-radius:28px;padding:30px 22px 24px;max-width:530px;margin:0 auto;text-align:center;position:relative;box-shadow:0 16px 40px rgba(0,0,0,.06)}
+  .card.basico{border:2px solid #a8dba0}
+  .card.premio{border:2px solid var(--azul);margin-top:44px}
+  .card .rot{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.05em;color:var(--azul);text-transform:uppercase;margin-bottom:8px}
+  .card .rot.pill{background:var(--azul-claro);padding:6px 16px;border-radius:99px}
+  .card h3{font-size:26px;margin-bottom:6px}
+  .card .ph{--h:300px;margin:16px 0}
+  .mais{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--azul);color:#fff;font-size:12px;font-weight:800;padding:7px 18px;border-radius:99px;white-space:nowrap}
+  .lista{list-style:none;text-align:left;margin:10px 0 18px}
+  .lista li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:16px}
+  .lista li::before{content:"✓";flex:0 0 24px;height:24px;border:2px solid var(--azul);border-radius:50%;color:var(--azul);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .nao{background:#f6f6f8;border:1px dashed #d6d6dd;border-radius:14px;padding:14px;text-align:left;margin-bottom:18px}
+  .nao b{font-size:14px;color:#555}
+  .nao li{list-style:none;color:#9a9aaa;text-decoration:line-through;font-size:15px;padding:3px 0}
+  .nao li::before{content:"✕ ";color:#b49ad8;text-decoration:none;display:inline-block;margin-right:6px;font-weight:800}
+  .de{color:var(--cinza);text-decoration:line-through;font-size:16px}
+  .preco-g{font-family:'Fredoka';font-weight:700;font-size:54px;line-height:1.1}
+  .preco-g.azul{color:var(--azul)}.preco-g.verde{color:var(--verde)}
+  .pag{font-size:15px;color:#444;margin-top:8px}
+  .atencao{color:#d00;font-weight:800;margin-top:18px;font-size:15px}
+  .confianca{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:18px;font-size:13px;color:var(--cinza)}
+
+  /* garantia */
+  .selo-g{width:150px;height:150px;margin:0 auto 22px;border-radius:50%;background:radial-gradient(circle,#1b2340 58%,#d9a520 59%,#f7d26a 70%,#c58b12 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f7d26a;box-shadow:0 10px 30px rgba(197,139,18,.35)}
+  .selo-g .num{font-family:'Fredoka';font-weight:700;font-size:52px;line-height:1}
+  .selo-g .dias{font-family:'Fredoka';font-weight:700;font-size:18px;letter-spacing:.1em}
+  .selo-g .gar{font-size:10px;font-weight:800;letter-spacing:.2em}
+
+  /* faq */
+  .faq{background:var(--creme)}
+  details{background:#fff;border-radius:16px;margin-top:12px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+  summary{list-style:none;cursor:pointer;padding:18px 22px;font-family:'Fredoka';font-weight:600;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"⌄";font-size:20px;color:var(--cinza);transition:transform .2s}
+  details[open] summary::after{transform:rotate(180deg)}
+  details p{padding:0 22px 18px;color:#555}
+
+  footer{background:#1b2340;color:#c9cde0;text-align:center;font-size:13px;padding:28px 18px 90px}
+
+  /* whatsapp lado esquerdo */
+  .whats{position:fixed;left:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:#25d366;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:50}
+  .whats svg{width:32px;height:32px;fill:#fff}
+
+  @media (max-width:520px){
+    section{padding:44px 0}
+    .grid3{grid-template-columns:1fr 1fr}
+    .dor{padding:14px}.dor h3{font-size:15px}.dor p{font-size:13px}
+    .chips{grid-template-columns:1fr}
+    .preco-g{font-size:48px}
+    .btn{font-size:18px}
+  }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+  CONFIGURAÇÃO — troque aqui:
+  - Links do checkout da Cakto (básico e prêmio)
+  - Número do WhatsApp (só números, com 55 + DDD). Vazio = botão não aparece
+  As fotos ficam na pasta img/ com os nomes marcados em cada espaço.
+========================================================= -->
+<script>
+  window.CONFIG = {
+    checkoutBasico: "https://pay.cakto.com.br/SEU-LINK-BASICO",
+    checkoutPremio: "https://pay.cakto.com.br/SEU-LINK-PREMIO",
+    whatsapp: ""
+  };
+</script>
+
+<div class="topbar">🔥 OFERTA ESPECIAL — Só hoje a partir de R$ 19,90</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="ph logo" data-label="img/logo.png"><img src="img/logo.png" alt="Logo"></div>
+    <div class="selo-top">📖 Atividades prontas para imprimir</div>
+    <h1>Seu filho lendo com <span class="marca">fluência</span> em poucas semanas</h1>
+    <p class="sub">O kit que ajuda crianças de <b>4 a 8 anos</b> a aprender a ler de forma <b class="destaque-azul">leve e divertida</b>, com apenas <b>10 minutinhos por dia</b>. Sem brigas. Sem pressão.</p>
+    <div class="ph hero-img" data-label="img/mockup-kit.png (foto do kit)"><img src="img/mockup-kit.png" alt="Kit Completo de Alfabetização"></div>
+    <div class="estrelas">★★★★★ <span class="nota">4,8/5 — avaliações</span></div>
+    <a href="#ofertas" class="btn verde pulse">Quero o kit completo</a>
+  </div>
+</header>
+
+<!-- DORES -->
+<section>
+  <div class="wrap center">
+    <span class="tag azul">Você se identifica?</span>
+    <h2>Toda mãe que passa por isso<br>se sente <span class="destaque-azul">impotente</span></h2>
+    <div class="grid2">
+      <div class="dor c1"><div class="emo">😔</div><h3>Ele já conhece as letras, mas não lê</h3><p>Sabe o alfabeto de cor, mas na hora de juntar as sílabas trava.</p></div>
+      <div class="dor c2"><div class="emo">😢</div><h3>A hora da lição vira choro</h3><p>Ele resiste, fica nervoso, e o estudo vira motivo de briga em casa.</p></div>
+      <div class="dor c3"><div class="emo">📉</div><h3>As notas estão caindo</h3><p>A professora avisou que ele está ficando para trás na leitura.</p></div>
+      <div class="dor c4"><div class="emo">😞</div><h3>Ele acha que é "burro"</h3><p>A autoestima já começou a cair e ele se compara com os coleguinhas.</p></div>
+    </div>
+    <p class="calma">Calma. <b>Seu filho não tem nada de errado.</b> Ele só ainda não teve acesso ao material certo.</p>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section class="sol">
+  <div class="wrap center">
+    <span class="tag verde">A solução</span>
+    <h2>O Kit Completo de Alfabetização</h2>
+    <p class="sub">Um material progressivo, organizado por etapas, para destravar a leitura da criança de forma leve, divertida e eficaz.</p>
+    <h3 style="margin-top:28px;font-size:20px">Exemplos de atividades</h3>
+    <div class="carrossel">
+      <div class="slides" id="slides">
+        <div class="ph" data-label="img/atividade-1.png"><img src="img/atividade-1.png" alt="Exemplo de atividade"></div>
+        <div class="ph" data-label="img/atividade-2.png"><img src="img/atividade-2.png" alt="Exemplo de atividade"></div>
+        <div class="ph" data-label="img/atividade-3.png"><img src="img/atividade-3.png" alt="Exemplo de atividade"></div>
+        <div class="ph" data-label="img/atividade-4.png"><img src="img/atividade-4.png" alt="Exemplo de atividade"></div>
+      </div>
+      <button class="seta esq" aria-label="Anterior" onclick="mover(-1)">‹</button>
+      <button class="seta dir" aria-label="Próxima" onclick="mover(1)">›</button>
+    </div>
+    <div class="pontos" id="pontos"></div>
+    <div class="chips">
+      <div class="chip"><i>✓</i> Consciência fonológica visual</div>
+      <div class="chip"><i>✓</i> Reconhecimento de sílabas e sons</div>
+      <div class="chip"><i>✓</i> Leitura com compreensão</div>
+      <div class="chip"><i>✓</i> Construção de frases</div>
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section class="bonus-sec">
+  <div class="wrap center">
+    <span class="tag verde">O que você recebe</span>
+    <h2>🎁 E ainda receba bônus exclusivos para complementar a alfabetização do seu filho! 📚</h2>
+    <div class="grid2">
+      <div class="bonus"><span class="selo">BÔNUS 1</span><div class="ph" data-label="img/bonus-1.png"><img src="img/bonus-1.png" alt="Bônus Pré-silábico"></div><h3>Pré-silábico</h3><p>Percepção visual, coordenação e discriminação auditiva.</p><div class="preco">De <s>R$ 25,00</s> <b>GRÁTIS</b></div></div>
+      <div class="bonus"><span class="selo">BÔNUS 2</span><div class="ph" data-label="img/bonus-2.png"><img src="img/bonus-2.png" alt="Bônus Silábico Alfabético"></div><h3>Silábico Alfabético</h3><p>Do som para a letra: escrita de sílabas e palavras.</p><div class="preco">De <s>R$ 20,00</s> <b>GRÁTIS</b></div></div>
+      <div class="bonus"><span class="selo">BÔNUS 3</span><div class="ph" data-label="img/bonus-3.png"><img src="img/bonus-3.png" alt="Bônus Alfabético"></div><h3>Alfabético</h3><p>Compreensão plena da escrita convencional.</p><div class="preco">De <s>R$ 25,00</s> <b>GRÁTIS</b></div></div>
+      <div class="bonus"><span class="selo">BÔNUS 4</span><div class="ph" data-label="img/bonus-4.png"><img src="img/bonus-4.png" alt="Bônus Sílabas sem valor sonoro"></div><h3>Sílabas sem valor sonoro</h3><p>Primeiros passos para formar sílabas.</p><div class="preco">De <s>R$ 20,00</s> <b>GRÁTIS</b></div></div>
+      <div class="bonus"><span class="selo">BÔNUS 5</span><div class="ph" data-label="img/bonus-5.png"><img src="img/bonus-5.png" alt="Bônus Sílabas com valor sonoro"></div><h3>Sílabas com valor sonoro</h3><p>Relação entre o som e a sílaba escrita.</p><div class="preco">De <s>R$ 25,00</s> <b>GRÁTIS</b></div></div>
+      <div class="bonus"><span class="selo">BÔNUS 6</span><div class="ph" data-label="img/bonus-6.png"><img src="img/bonus-6.png" alt="Bônus Sílabas Complexas"></div><h3>Sílabas Complexas</h3><p>Encontros consonantais e sílabas mais difíceis.</p><div class="preco">De <s>R$ 20,00</s> <b>GRÁTIS</b></div></div>
+    </div>
+    <div class="total">Total em bônus: <s>De R$ 135,00</s><div class="gratis">Por R$ 0,00 para você</div></div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="ben">
+  <div class="wrap center">
+    <span class="tag amarelo">Benefícios</span>
+    <h2>Em poucas semanas, seu filho terá:</h2>
+    <div class="grid3">
+      <div class="b"><div class="ic" style="background:var(--azul-claro)">📖</div>Leitura fluente</div>
+      <div class="b"><div class="ic" style="background:var(--amarelo-claro)">✏️</div>Escrita mais rápida</div>
+      <div class="b"><div class="ic" style="background:var(--laranja-claro)">💛</div>Autoconfiança</div>
+      <div class="b"><div class="ic" style="background:var(--verde-claro)">🎯</div>Foco e atenção</div>
+      <div class="b"><div class="ic" style="background:#e2f5f1">😊</div>Amor por estudar</div>
+      <div class="b"><div class="ic" style="background:var(--azul-claro)">🎓</div>Notas melhores</div>
+    </div>
+  </div>
+</section>
+
+<!-- PASSOS -->
+<section>
+  <div class="wrap center">
+    <span class="tag azul">Como funciona</span>
+    <h2><span class="destaque-laranja">4</span> passos <span class="destaque-laranja">simples</span></h2>
+    <p class="sub">Você compra e recebe seu acesso na mesma hora!</p>
+    <div class="passo p1"><div class="n">🛒</div><div><h3>1. Comprar</h3><p>Pagamento 100% seguro via PIX ou cartão.</p></div></div>
+    <div class="passo p2"><div class="n">📩</div><div><h3>2. Receber</h3><p>Acesso liberado em minutos no seu e-mail.</p></div></div>
+    <div class="passo p3"><div class="n">🖨️</div><div><h3>3. Imprimir</h3><p>Use impresso ou direto no tablet/celular.</p></div></div>
+    <div class="passo p4"><div class="n">🎓</div><div><h3>4. Aplicar</h3><p>10 minutinhos por dia já fazem diferença.</p></div></div>
+    <p style="margin-top:22px;font-size:17px">🧡 Simples, rápido e feito para você!</p>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depo-sec">
+  <div class="wrap center">
+    <span class="tag azul">Depoimentos de quem já usa</span>
+    <h2>Na escola ou em casa, cada pequena conquista merece ser comemorada!</h2>
+    <p class="sub">Veja as mensagens de mães e professoras que estão colocando o material em prática.</p>
+    <div class="depos">
+      <div class="ph" data-label="img/depoimento-1.png"><img src="img/depoimento-1.png" alt="Depoimento"></div>
+      <div class="ph" data-label="img/depoimento-2.png"><img src="img/depoimento-2.png" alt="Depoimento"></div>
+      <div class="ph" data-label="img/depoimento-3.png"><img src="img/depoimento-3.png" alt="Depoimento"></div>
+      <div class="ph" data-label="img/depoimento-4.png"><img src="img/depoimento-4.png" alt="Depoimento"></div>
+    </div>
+    <p class="arraste">← arraste para ver mais →</p>
+  </div>
+</section>
+
+<!-- OFERTAS -->
+<section class="ofertas" id="ofertas">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:30px">
+      <span class="tag verde">Escolha seu kit</span>
+      <h2>Comece hoje mesmo</h2>
+    </div>
+
+    <div class="card basico">
+      <span class="rot pill">Oferta básica</span>
+      <h3>Kit Completo de Alfabetização</h3>
+      <div class="estrelas">★★★★★ <span class="nota">4,8/5</span></div>
+      <div class="ph" data-label="img/mockup-kit.png (foto do kit)"><img src="img/mockup-kit.png" alt="Kit básico"></div>
+      <ul class="lista">
+        <li>7 livros progressivos completos</li>
+        <li>+1.500 atividades exclusivas</li>
+        <li>+2.000 páginas ilustradas</li>
+        <li>Acesso vitalício</li>
+        <li>30 dias de garantia</li>
+      </ul>
+      <div class="nao">
+        <b>Não inclui os 6 bônus do Pacote Prêmio:</b>
+        <ul style="margin-top:6px">
+          <li>Pré-silábico</li><li>Silábico Alfabético</li><li>Alfabético</li>
+          <li>Sílabas sem valor sonoro</li><li>Sílabas com valor sonoro</li><li>Sílabas Complexas</li>
+        </ul>
+      </div>
+      <div class="de">de R$ 27,00</div>
+      <div class="preco-g azul">R$ 19,90</div>
+      <p class="pag">💳 Pague no PIX ou no cartão de crédito.</p>
+      <a class="btn laranja" data-checkout="basico" href="#">Quero só o kit básico</a>
+      <p class="mini">Acesso liberado em minutos</p>
+      <p class="atencao">🚨 ATENÇÃO: Temos uma oferta ainda mais VANTAJOSA para você. Confira abaixo! 👇</p>
+    </div>
+
+    <div class="card premio">
+      <span class="mais">⭐ MAIS ESCOLHIDO</span>
+      <span class="rot">Pacote prêmio</span>
+      <h3>Kit + 6 Bônus Exclusivos</h3>
+      <div class="ph" data-label="img/mockup-premio.png (kit + bônus)"><img src="img/mockup-premio.png" alt="Pacote prêmio"></div>
+      <div class="estrelas">★★★★★ <span class="nota">4,8/5</span></div>
+      <ul class="lista">
+        <li>Tudo do Kit Completo</li>
+        <li>🎁 Bônus 1 — Pré-silábico</li>
+        <li>🎁 Bônus 2 — Silábico Alfabético</li>
+        <li>🎁 Bônus 3 — Alfabético</li>
+        <li>🎁 Bônus 4 — Sílabas sem valor sonoro</li>
+        <li>🎁 Bônus 5 — Sílabas com valor sonoro</li>
+        <li>🎁 Bônus 6 — Sílabas Complexas</li>
+        <li>Acesso vitalício + 30 dias de garantia</li>
+      </ul>
+      <div class="de">de R$ 37,00</div>
+      <div class="preco-g verde">R$ 29,90</div>
+      <p class="mini" style="margin-top:2px">⏱ Oferta por tempo limitado</p>
+      <p class="pag">💳 Pague no PIX ou no cartão de crédito.</p>
+      <a class="btn verde pulse" data-checkout="premio" href="#">Quero o pacote prêmio</a>
+      <p class="mini">Acesso liberado em minutos</p>
+    </div>
+
+    <div class="confianca"><span>🔒 Compra segura</span><span>🛡️ 30 dias de garantia</span><span>⬇️ Acesso imediato</span></div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section>
+  <div class="wrap center">
+    <div class="selo-g"><span class="gar">GARANTIA</span><span class="num">30</span><span class="dias">DIAS</span></div>
+    <h2>O único risco é deixar de conhecer um material que pode ajudar seu pequeno! 💚</h2>
+    <p class="sub">Você tem <b>30 dias</b> para explorar todas as atividades com tranquilidade. Se achar que o kit não é pra você, basta pedir seu reembolso por e-mail.</p>
+    <p style="margin-top:14px;font-weight:800">Seu dinheiro de volta, sem burocracia.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap center">
+    <span class="tag verde">Dúvidas frequentes</span>
+    <h2>Tudo o que você precisa saber</h2>
+    <div style="text-align:left;margin-top:18px">
+      <details><summary>Para qual idade é indicado?</summary><p>Para crianças de 4 a 8 anos, da educação infantil ao início do ensino fundamental, e também para crianças mais velhas que ainda têm dificuldade na leitura.</p></details>
+      <details><summary>Como recebo o material?</summary><p>Logo após a confirmação do pagamento você recebe o acesso no seu e-mail. Os arquivos são em PDF, prontos para baixar.</p></details>
+      <details><summary>Preciso imprimir tudo?</summary><p>Não. Você pode imprimir só as atividades do dia ou usar direto no tablet ou celular.</p></details>
+      <details><summary>Quais são as formas de pagamento?</summary><p>PIX ou cartão de crédito. No PIX o acesso é liberado na hora.</p></details>
+      <details><summary>Tenho que pagar mensalidade?</summary><p>Não. É pagamento único e o acesso é vitalício.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 30 dias de garantia. É só mandar um e-mail pedindo o reembolso e devolvemos 100% do valor.</p></details>
+    </div>
+    <a href="#ofertas" class="btn verde" style="margin-top:30px">Quero garantir meu kit</a>
+  </div>
+</section>
+
+<footer>
+  <p>Kit Completo de Alfabetização — Todos os direitos reservados.</p>
+  <p style="margin-top:6px">Este produto não garante resultados específicos; o desenvolvimento de cada criança é único.</p>
+</footer>
+
+<a class="whats" id="whats" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.9 1.5 5.9 1.5 7 0 12.7-5.6 12.7-12.6C28.7 8.6 23 3 16 3zm0 23.2c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.5-3.5-1.5-5.4 0-5.8 4.8-10.5 10.6-10.5s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+  // imagens que ainda não existem viram espaço marcado
+  document.querySelectorAll('.ph img').forEach(function(img){
+    function vazio(){ img.parentNode.classList.add('vazio'); img.remove(); }
+    if (img.complete && img.naturalWidth === 0) vazio(); else img.addEventListener('error', vazio);
+  });
+
+  // links do checkout
+  document.querySelectorAll('[data-checkout]').forEach(function(a){
+    a.href = a.dataset.checkout === 'premio' ? CONFIG.checkoutPremio : CONFIG.checkoutBasico;
+    var q = location.search; // repassa UTMs para a Cakto
+    if (q) a.href += (a.href.indexOf('?') > -1 ? '&' : '?') + q.slice(1);
+  });
+
+  // whatsapp
+  if (CONFIG.whatsapp) {
+    var w = document.getElementById('whats');
+    w.href = 'https://wa.me/' + CONFIG.whatsapp;
+    w.style.display = 'flex';
+  }
+
+  // carrossel
+  var slides = document.getElementById('slides'), pontos = document.getElementById('pontos');
+  var total = slides.children.length;
+  for (var i = 0; i < total; i++) pontos.appendChild(document.createElement('span'));
+  function atual(){ return Math.round(slides.scrollLeft / slides.clientWidth); }
+  function marcar(){ [].forEach.call(pontos.children, function(p, i){ p.classList.toggle('on', i === atual()); }); }
+  function mover(d){ var n = (atual() + d + total) % total; slides.scrollTo({left: n * (slides.clientWidth + 12), behavior: 'smooth'}); }
+  slides.addEventListener('scroll', marcar); marcar();
+  setInterval(function(){ mover(1); }, 4000);
+</script>
+</body>
+</html>
