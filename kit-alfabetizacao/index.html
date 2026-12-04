@@ -28,7 +28,7 @@
   .tag.verde{background:var(--verde-claro);color:var(--verde-escuro)}
   .tag.amarelo{background:var(--amarelo-claro);color:#a07800}
   .center{text-align:center}
-  h2{font-size:clamp(26px,6vw,36px);margin-bottom:12px}
+  h2{font-size:clamp(28px,7.4vw,38px);margin-bottom:14px}
   .sub{color:var(--cinza);font-size:17px;max-width:600px;margin:0 auto}
   .destaque-azul{color:var(--azul)}
   .destaque-laranja{color:var(--laranja)}
@@ -39,15 +39,18 @@
   .ph.vazio::after{content:attr(data-label);font-weight:800;color:#a08770;font-size:14px;text-align:center}
 
   /* topo */
-  .topbar{background:var(--azul);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:9px 12px}
+  .topbar{background:var(--azul);color:#fff;text-align:center;font-weight:700;font-size:clamp(11px,3.3vw,14px);padding:11px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
   /* hero */
   .hero{background:linear-gradient(160deg,#eef8e8 0%,#fff6ee 45%,#ffeedd 100%);padding:28px 0 48px;text-align:center}
-  .logo{width:120px;margin:0 auto 14px;--h:70px}
-  .selo-top{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--cinza);box-shadow:0 4px 14px rgba(0,0,0,.06);margin-bottom:18px}
+  .logo{width:130px;margin:0 auto 18px;background:transparent;--h:70px}
+  .selo-top{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:8px 18px;font-size:14px;font-weight:700;color:var(--azul);box-shadow:0 6px 18px rgba(0,0,0,.07);margin-bottom:22px}
   .hero h1{font-size:clamp(32px,8.5vw,52px);margin-bottom:16px}
   .hero h1 .marca{color:var(--azul);background:linear-gradient(transparent 60%,#ffe69a 60%);padding:0 4px}
-  .hero .sub{margin-bottom:26px}
+  .hero .sub{margin-bottom:30px}
+  .avaliacao{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--cinza)}
+  .avaliacao .estrelas{font-size:20px}
+  .avaliacao b{color:#333;font-size:15px}
   .hero-img{max-width:480px;margin:0 auto 10px;background:transparent;--h:380px}
   .estrelas{color:var(--azul);font-size:18px;letter-spacing:2px}
   .nota{font-size:14px;color:var(--cinza);letter-spacing:0;font-family:Nunito,sans-serif}
@@ -63,65 +66,66 @@
 
   /* dores */
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
-  .dor{border-radius:16px;padding:18px;text-align:left}
-  .dor .emo{font-size:26px;margin-bottom:8px}
+  .dor{border-radius:24px;padding:24px;text-align:left;box-shadow:0 8px 22px rgba(0,0,0,.05)}
+  .dor .emo{font-size:34px;margin-bottom:12px;line-height:1}
   .dor h3{font-size:17px;margin-bottom:6px}
   .dor p{font-size:14px;color:#555}
   .c1{background:var(--azul-claro)}.c2{background:var(--verde-claro)}.c3{background:var(--amarelo-claro)}.c4{background:var(--laranja-claro)}
-  .calma{margin-top:24px;font-size:16px;color:#555}
+  .calma{margin-top:30px;font-size:17px;color:#555}
 
   /* solução */
   .sol{background:var(--creme2)}
   .carrossel{position:relative;margin:22px auto 0;max-width:520px}
-  .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;border-radius:16px}
+  .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}
   .slides::-webkit-scrollbar{display:none}
-  .slides .ph{flex:0 0 100%;scroll-snap-align:center;--h:420px}
-  .seta{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);font-size:20px;cursor:pointer;color:var(--azul)}
-  .seta.esq{left:-8px}.seta.dir{right:-8px}
+  .slides .ph{flex:0 0 100%;scroll-snap-align:center;border-radius:0;--h:420px}
+  .seta{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);cursor:pointer;color:#222;display:flex;align-items:center;justify-content:center}
+  .seta.esq{left:0}.seta.dir{right:0}
   .pontos{display:flex;justify-content:center;gap:6px;margin-top:12px}
-  .pontos span{width:8px;height:8px;border-radius:50%;background:#d8cfc6}
+  .pontos span{width:8px;height:8px;border-radius:50%;background:#bcd6f3}
   .pontos span.on{background:var(--azul);width:20px;border-radius:4px}
-  .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-  .chip{background:#fff;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,.04)}
-  .chip i{color:var(--azul);font-style:normal}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+  .chip{background:#fff;border-radius:99px;padding:16px 20px;font-size:17px;display:flex;gap:12px;align-items:center;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+  .chip svg{color:var(--azul);flex:none}
 
   /* bônus */
   .bonus-sec{background:#fde8cf}
-  .bonus{background:#fff;border-radius:16px;padding:12px;position:relative;text-align:left;border:2px dashed #f2d6b3}
-  .bonus .selo{position:absolute;top:-10px;left:12px;background:var(--azul);color:#fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;z-index:2}
-  .bonus .ph{--h:200px;margin-bottom:10px;background:#fdf8f4}
+  .bonus{background:#fff;border-radius:24px;padding:22px 14px 16px;position:relative;text-align:left;border:2px dashed #f7d36b;box-shadow:0 8px 20px rgba(0,0,0,.05)}
+  .bonus .selo{position:absolute;top:-14px;left:14px;background:var(--azul);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;padding:5px 12px;border-radius:99px;z-index:2;box-shadow:0 4px 10px rgba(26,111,209,.3)}
+  .bonus .ph{--h:200px;margin-bottom:14px;background:#fdf6ee;padding:10px;border-radius:18px}
   .bonus h3{font-size:16px}
   .bonus p{font-size:13px;color:var(--cinza);margin:2px 0 6px}
-  .bonus .preco{font-size:13px;font-weight:800}
+  .bonus .preco{font-size:15px;font-weight:800}
   .bonus .preco s{color:var(--azul);font-weight:700}
-  .bonus .preco b{color:var(--verde)}
-  .total{background:#fff;border-radius:16px;padding:16px;text-align:center;margin-top:18px;border:2px dashed #f2d6b3}
+  .bonus .preco b{color:var(--verde);font-weight:700}
+  .total{background:#fff;border-radius:24px;padding:20px;text-align:center;margin-top:22px;border:2px dashed #f7d36b;font-family:Fredoka;font-weight:600;font-size:18px}
   .total s{color:var(--cinza)}
   .total .gratis{font-family:'Fredoka';font-size:22px;color:var(--azul)}
 
   /* benefícios */
   .ben{background:linear-gradient(#fff6ee,#fff)}
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
-  .b{background:#fff;border-radius:14px;padding:18px 8px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.05);font-weight:800;font-size:14px}
-  .b .ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:22px}
+  .b{background:#fff;border-radius:22px;padding:22px 8px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.05);font-family:Fredoka;font-weight:600;font-size:16px}
+  .b .ic{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;color:#222}
 
   /* passos */
-  .passo{display:flex;gap:16px;align-items:center;border-radius:16px;padding:18px;margin-top:12px;text-align:left}
-  .passo .n{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(255,255,255,.7)}
-  .passo h3{font-size:19px;text-transform:uppercase}
-  .passo p{font-size:14px;color:#555}
-  .p1{background:var(--laranja-claro)}.p1 h3{color:var(--laranja)}
-  .p2{background:var(--amarelo-claro)}.p2 h3{color:#c49200}
-  .p3{background:var(--verde-claro)}.p3 h3{color:var(--verde)}
-  .p4{background:var(--azul-claro)}.p4 h3{color:var(--azul)}
+  .passo{display:flex;gap:18px;align-items:center;border-radius:24px;padding:22px;margin-top:16px;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.04)}
+  .passo .n{width:84px;height:84px;flex:0 0 84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.04)}
+  .passo h3{font-size:21px;text-transform:uppercase;margin-bottom:4px}
+  .passo p{font-size:15px;color:#555}
+  .p1{background:var(--laranja-claro)}.p1 h3,.p1 .n{color:var(--laranja)}.p1 .n{background:#ffe2c4}
+  .p2{background:var(--amarelo-claro)}.p2 h3,.p2 .n{color:#d39a00}.p2 .n{background:#fbeab8}
+  .p3{background:#e9f7ee}.p3 h3,.p3 .n{color:var(--verde)}.p3 .n{background:#d4eed8}
+  .p4{background:#e6f2fd}.p4 h3,.p4 .n{color:var(--azul)}.p4 .n{background:#cfe3f8}
 
   /* depoimentos */
   .depo-sec{background:var(--creme)}
-  .depos{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 12px;margin:24px -18px 0;scrollbar-width:none}
+  .arraste{font-family:Fredoka;font-weight:500;font-size:18px;color:var(--azul);margin-top:26px}
+  .depos{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 18% 16px;margin:10px -18px 0;scrollbar-width:none}
   .depos::-webkit-scrollbar{display:none}
-  .depos .ph{flex:0 0 72%;max-width:280px;scroll-snap-align:center;border:6px solid #fff;border-radius:26px;box-shadow:0 8px 22px rgba(0,0,0,.1);--h:460px}
-  .arraste{font-size:13px;color:var(--cinza);margin-top:6px}
-
+  .depos .ph{flex:0 0 100%;max-width:300px;scroll-snap-align:center;border:4px solid #fff;border-radius:28px;box-shadow:0 8px 22px rgba(0,0,0,.1);--h:460px}
+  .pontos.depo-p{margin-top:8px}
+  
   /* ofertas */
   .ofertas{background:var(--creme2)}
   .card{background:#fff;border-radius:28px;padding:30px 22px 24px;max-width:530px;margin:0 auto;text-align:center;position:relative;box-shadow:0 16px 40px rgba(0,0,0,.06)}
@@ -138,7 +142,7 @@
   .nao{background:#f6f6f8;border:1px dashed #d6d6dd;border-radius:14px;padding:14px;text-align:left;margin-bottom:18px}
   .nao b{font-size:14px;color:#555}
   .nao li{list-style:none;color:#9a9aaa;text-decoration:line-through;font-size:15px;padding:3px 0}
-  .nao li::before{content:"✕ ";color:#b49ad8;text-decoration:none;display:inline-block;margin-right:6px;font-weight:800}
+  .nao li::before{content:"✖ ";color:#a9a9b3;font-size:18px;text-decoration:none;display:inline-block;margin-right:6px;font-weight:800}
   .de{color:var(--cinza);text-decoration:line-through;font-size:16px}
   .preco-g{font-family:'Fredoka';font-weight:700;font-size:54px;line-height:1.1}
   .preco-g.azul{color:var(--azul)}.preco-g.verde{color:var(--verde)}
@@ -186,7 +190,9 @@
   @media (max-width:520px){
     section{padding:44px 0}
     .grid3{grid-template-columns:1fr 1fr}
-    .dor{padding:14px}.dor h3{font-size:15px}.dor p{font-size:13px}
+    .grid2.dores{grid-template-columns:1fr;gap:18px}
+    .dor h3{font-size:19px}.dor p{font-size:16px}
+    .depos{padding:10px 18% 16px}
     .chips{grid-template-columns:1fr}
     .preco-g{font-size:48px}
     .btn{font-size:18px}
@@ -209,33 +215,32 @@
   };
 </script>
 
-<div class="topbar">🔥 OFERTA ESPECIAL — Só hoje a partir de R$ 19,90</div>
+<div class="topbar">🎁 OFERTA LIMITADA — Acesso vitalício + 6 bônus exclusivos</div>
 
 <!-- HERO -->
 <header class="hero">
   <div class="wrap">
     <div class="ph logo" data-label="img/logo.webp"><img src="img/logo.webp" alt="Logo"></div>
-    <div class="selo-top">✨ Método aprovado por +12.000 famílias</div>
+    <div class="selo-top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 3v4M17 5h4"/></svg> Método aprovado por +12.000 famílias</div>
     <h1>Seu filho lendo com <span class="marca">fluência</span> em poucas semanas</h1>
     <p class="sub">O método premium que ajuda crianças de <b>4 a 8 anos</b> a aprender a ler até <b class="destaque-azul">5x mais rápido</b>, com apenas 10 minutinhos por dia. Sem brigas. Sem pressão.</p>
     <div class="ph hero-img" data-label="img/mockup-hero.jpg"><img src="img/mockup-hero.jpg" alt="Kit Completo de Alfabetização"></div>
-    <div class="estrelas">★★★★★ <span class="nota">4,8/5 — avaliações</span></div>
-    <a href="#ofertas" class="btn verde pulse">Quero o kit completo</a>
+    <div class="avaliacao"><span class="estrelas">★★★★★</span><span><b>4,8/5</b> com base em 350 avaliações</span></div>
   </div>
 </header>
 
 <!-- DORES -->
 <section>
   <div class="wrap center">
-    <span class="tag azul">Você se identifica?</span>
+    <span class="tag azul">Você reconhece?</span>
     <h2>Toda mãe que passa por isso<br>se sente <span class="destaque-azul">impotente</span></h2>
-    <div class="grid2">
-      <div class="dor c1"><div class="emo">😔</div><h3>Ele já conhece as letras, mas não lê</h3><p>Sabe o alfabeto de cor, mas na hora de juntar as sílabas trava.</p></div>
-      <div class="dor c2"><div class="emo">😢</div><h3>A hora da lição vira choro</h3><p>Ele resiste, fica nervoso, e o estudo vira motivo de briga em casa.</p></div>
-      <div class="dor c3"><div class="emo">📉</div><h3>As notas estão caindo</h3><p>A professora avisou que ele está ficando para trás na leitura.</p></div>
-      <div class="dor c4"><div class="emo">😞</div><h3>Ele acha que é "burro"</h3><p>A autoestima já começou a cair e ele se compara com os coleguinhas.</p></div>
+    <div class="grid2 dores">
+      <div class="dor c1"><div class="emo">😔</div><h3>Ele já conhece as letras, mas não lê</h3><p>Sabe o alfabeto de cor, mas trava na hora de juntar as sílabas.</p></div>
+      <div class="dor c2"><div class="emo">😣</div><h3>A hora da lição vira choro</h3><p>Ele resiste, foge, e o estudo vira motivo de briga em casa.</p></div>
+      <div class="dor c3"><div class="emo">📉</div><h3>As notas estão caindo</h3><p>A professora alertou e você não sabe mais o que fazer.</p></div>
+      <div class="dor c4"><div class="emo">🥺</div><h3>Ele acha que é 'burro'</h3><p>A autoestima cai e ele começa a se comparar com os colegas.</p></div>
     </div>
-    <p class="calma">Calma. <b>Seu filho não tem nada de errado.</b> Ele só ainda não teve acesso ao material certo.</p>
+    <p class="calma">Calma. <b>Seu filho não tem nada de errado.</b> Ele só nunca teve acesso ao método certo.</p>
   </div>
 </section>
 
@@ -244,8 +249,8 @@
   <div class="wrap center">
     <span class="tag verde">A solução</span>
     <h2>O Kit Completo de Alfabetização</h2>
-    <p class="sub">Um material progressivo, organizado por etapas, para destravar a leitura da criança de forma leve, divertida e eficaz.</p>
-    <h3 style="margin-top:28px;font-size:20px">Exemplos de atividades</h3>
+    <p class="sub">Um sistema progressivo de leitura desenvolvido por pedagogas para destravar a leitura da criança de forma <b>leve, divertida e eficaz</b>.</p>
+    <h3 style="margin-top:34px;font-size:26px">Exemplos de atividades</h3>
     <div class="carrossel">
       <div class="slides" id="slides">
         <div class="ph" data-label="img/atividade-1.jpg"><img src="img/atividade-1.jpg" alt="Exemplo de atividade"></div>
@@ -253,15 +258,14 @@
         <div class="ph" data-label="img/atividade-3.jpg"><img src="img/atividade-3.jpg" alt="Exemplo de atividade"></div>
         <div class="ph" data-label="img/atividade-4.jpg"><img src="img/atividade-4.jpg" alt="Exemplo de atividade"></div>
       </div>
-      <button class="seta esq" aria-label="Anterior" onclick="mover(-1)">‹</button>
-      <button class="seta dir" aria-label="Próxima" onclick="mover(1)">›</button>
+      <button class="seta esq" aria-label="Anterior" onclick="mover(-1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d='M19 12H5M12 19l-7-7 7-7'/></svg></button>
+      <button class="seta dir" aria-label="Próxima" onclick="mover(1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d='M5 12h14M12 5l7 7-7 7'/></svg></button>
     </div>
-    <div class="pontos" id="pontos"></div>
-    <div class="chips">
-      <div class="chip"><i>✓</i> Consciência fonológica visual</div>
-      <div class="chip"><i>✓</i> Reconhecimento de sílabas e sons</div>
-      <div class="chip"><i>✓</i> Leitura com compreensão</div>
-      <div class="chip"><i>✓</i> Construção de frases</div>
+        <div class="chips">
+      <div class="chip"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Consciência fonológica e visual</span></div>
+      <div class="chip"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Reconhecimento de sílabas e sons</span></div>
+      <div class="chip"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Leitura com compreensão</span></div>
+      <div class="chip"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Coordenação motora fina</span></div>
     </div>
   </div>
 </section>
@@ -270,16 +274,16 @@
 <section class="bonus-sec">
   <div class="wrap center">
     <span class="tag verde">O que você recebe</span>
-    <h2>🎁 E ainda receba bônus exclusivos para complementar a alfabetização do seu filho! 📚</h2>
+    <h2>🎁 E ainda receba bônus exclusivos para complementar a alfabetização do seu filho!📚</h2>
     <div class="grid2">
-      <div class="bonus"><span class="selo">BÔNUS 1</span><div class="ph" data-label="img/bonus-1.jpg"><img src="img/bonus-1.jpg" alt="Bônus Pré-silábico"></div><h3>Pré-silábico</h3><p>Percepção visual, coordenação e discriminação auditiva.</p><div class="preco">De <s>R$ 29,90</s> <b>GRÁTIS</b></div></div>
-      <div class="bonus"><span class="selo">BÔNUS 2</span><div class="ph" data-label="img/bonus-2.jpg"><img src="img/bonus-2.jpg" alt="Bônus Silábico Alfabético"></div><h3>Silábico Alfabético</h3><p>Correspondência entre fonemas e grafemas.</p><div class="preco">De <s>R$ 29,90</s> <b>GRÁTIS</b></div></div>
-      <div class="bonus"><span class="selo">BÔNUS 3</span><div class="ph" data-label="img/bonus-3.jpg"><img src="img/bonus-3.jpg" alt="Bônus Alfabético"></div><h3>Alfabético</h3><p>Compreensão plena e escrita convencional.</p><div class="preco">De <s>R$ 29,90</s> <b>GRÁTIS</b></div></div>
-      <div class="bonus"><span class="selo">BÔNUS 4</span><div class="ph" data-label="img/bonus-4.jpg"><img src="img/bonus-4.jpg" alt="Bônus Sílabas sem valor sonoro"></div><h3>Sílabas sem valor sonoro</h3><p>Análise fonológica avançada.</p><div class="preco">De <s>R$ 19,90</s> <b>GRÁTIS</b></div></div>
-      <div class="bonus"><span class="selo">BÔNUS 5</span><div class="ph" data-label="img/bonus-5.jpg"><img src="img/bonus-5.jpg" alt="Bônus Sílabas com valor sonoro"></div><h3>Sílabas com valor sonoro</h3><p>Fonema–grafema na construção da escrita.</p><div class="preco">De <s>R$ 19,90</s> <b>GRÁTIS</b></div></div>
-      <div class="bonus"><span class="selo">BÔNUS 6</span><div class="ph" data-label="img/bonus-6.jpg"><img src="img/bonus-6.jpg" alt="Bônus Sílabas Complexas"></div><h3>Sílabas Complexas</h3><p>Combinações como bl, br, cl, cr, dr, fl, fr, gl, gr, pl, pr e tr.</p><div class="preco">De <s>R$ 29,90</s> <b>GRÁTIS</b></div></div>
+      <div class="bonus"><span class="selo">BÔNUS</span><div class="ph" data-label="img/bonus-1.jpg"><img src="img/bonus-1.jpg" alt="Bônus Pré-silábico"></div><h3>Pré-silábico</h3><p>Percepção visual, coordenação e discriminação auditiva.</p><div class="preco">De <s>R$ 29,90</s> <b>GRÁTIS</b></div></div>
+      <div class="bonus"><span class="selo">BÔNUS</span><div class="ph" data-label="img/bonus-2.jpg"><img src="img/bonus-2.jpg" alt="Bônus Silábico Alfabético"></div><h3>Silábico Alfabético</h3><p>Correspondência entre fonemas e grafemas.</p><div class="preco">De <s>R$ 29,90</s> <b>GRÁTIS</b></div></div>
+      <div class="bonus"><span class="selo">BÔNUS</span><div class="ph" data-label="img/bonus-3.jpg"><img src="img/bonus-3.jpg" alt="Bônus Alfabético"></div><h3>Alfabético</h3><p>Compreensão plena e escrita convencional.</p><div class="preco">De <s>R$ 29,90</s> <b>GRÁTIS</b></div></div>
+      <div class="bonus"><span class="selo">BÔNUS</span><div class="ph" data-label="img/bonus-4.jpg"><img src="img/bonus-4.jpg" alt="Bônus Sílabas sem valor sonoro"></div><h3>Sílabas sem valor sonoro</h3><p>Análise fonológica avançada.</p><div class="preco">De <s>R$ 19,90</s> <b>GRÁTIS</b></div></div>
+      <div class="bonus"><span class="selo">BÔNUS</span><div class="ph" data-label="img/bonus-5.jpg"><img src="img/bonus-5.jpg" alt="Bônus Sílabas com valor sonoro"></div><h3>Sílabas com valor sonoro</h3><p>Fonema–grafema na construção da escrita.</p><div class="preco">De <s>R$ 19,90</s> <b>GRÁTIS</b></div></div>
+      <div class="bonus"><span class="selo">BÔNUS</span><div class="ph" data-label="img/bonus-6.jpg"><img src="img/bonus-6.jpg" alt="Bônus Sílabas Complexas"></div><h3>Sílabas Complexas</h3><p>Combinações como bl, br, cl, cr, dr, fl, fr, gl, gr, pl, pr e tr.</p><div class="preco">De <s>R$ 29,90</s> <b>GRÁTIS</b></div></div>
     </div>
-    <div class="total">Total em bônus: <s>De R$ 159,40</s><div class="gratis">Por R$ 0,00 para você</div></div>
+    <div class="total">Total em bônus: <s style="color:#999">De R$ 159,40</s><div class="gratis">Por R$ 0,00 para você</div></div>
   </div>
 </section>
 
@@ -289,12 +293,12 @@
     <span class="tag amarelo">Benefícios</span>
     <h2>Em poucas semanas, seu filho terá:</h2>
     <div class="grid3">
-      <div class="b"><div class="ic" style="background:var(--azul-claro)">📖</div>Leitura fluente</div>
-      <div class="b"><div class="ic" style="background:var(--amarelo-claro)">✏️</div>Escrita mais rápida</div>
-      <div class="b"><div class="ic" style="background:var(--laranja-claro)">💛</div>Autoconfiança</div>
-      <div class="b"><div class="ic" style="background:var(--verde-claro)">🎯</div>Foco e atenção</div>
-      <div class="b"><div class="ic" style="background:#e2f5f1">😊</div>Amor por estudar</div>
-      <div class="b"><div class="ic" style="background:var(--azul-claro)">🎓</div>Notas melhores</div>
+      <div class="b"><div class="ic" style="background:var(--azul-claro)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></div>Leitura fluente</div>
+      <div class="b"><div class="ic" style="background:var(--amarelo-claro)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>5x mais rápido</div>
+      <div class="b"><div class="ic" style="background:var(--laranja-claro)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></div>Autoconfiança</div>
+      <div class="b"><div class="ic" style="background:var(--verde-claro)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>Foco e atenção</div>
+      <div class="b"><div class="ic" style="background:#e2f5f1"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></div>Amor por estudar</div>
+      <div class="b"><div class="ic" style="background:var(--azul-claro)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>Notas melhores</div>
     </div>
   </div>
 </section>
@@ -304,11 +308,11 @@
   <div class="wrap center">
     <span class="tag azul">Como funciona</span>
     <h2><span class="destaque-laranja">4</span> passos <span class="destaque-laranja">simples</span></h2>
-    <p class="sub">Você compra e recebe seu acesso na mesma hora!</p>
-    <div class="passo p1"><div class="n">🛒</div><div><h3>1. Comprar</h3><p>Pagamento 100% seguro via PIX ou cartão.</p></div></div>
-    <div class="passo p2"><div class="n">📩</div><div><h3>2. Receber</h3><p>Acesso liberado em minutos no seu e-mail.</p></div></div>
-    <div class="passo p3"><div class="n">🖨️</div><div><h3>3. Imprimir</h3><p>Use impresso ou direto no tablet/celular.</p></div></div>
-    <div class="passo p4"><div class="n">🎓</div><div><h3>4. Aplicar</h3><p>10 minutinhos por dia já fazem diferença.</p></div></div>
+    <p class="sub">Você compra e recebe seu acesso rapidinho!</p>
+    <div class="passo p1"><div class="n"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h2l2.7 12.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L22 7H5.1"/></svg></div><div><h3>1. Comprar</h3><p>Pagamento 100% seguro via PIX ou cartão.</p></div></div>
+    <div class="passo p2"><div class="n"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg></div><div><h3>2. Receber</h3><p>Acesso liberado em minutos no seu e-mail.</p></div></div>
+    <div class="passo p3"><div class="n"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></div><div><h3>3. Imprimir</h3><p>Use impresso ou direto no tablet/celular.</p></div></div>
+    <div class="passo p4"><div class="n"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div><h3>4. Aplicar</h3><p>10 minutinhos por dia já mostram resultado.</p></div></div>
     <p style="margin-top:22px;font-size:17px">🧡 Simples, rápido e feito para você!</p>
   </div>
 </section>
@@ -318,14 +322,15 @@
   <div class="wrap center">
     <span class="tag azul">Depoimentos de quem já usa</span>
     <h2>Na escola ou em casa, cada pequena conquista merece ser comemorada!</h2>
-    <p class="sub">Veja as mensagens de mães e professoras que estão colocando o material em prática.</p>
-    <div class="depos">
+    <p class="sub">Veja as mensagens de mães e professoras que estão colocando nosso material em prática.</p>
+    <p class="arraste">Arraste para o lado 👉</p>
+    <div class="depos" id="depos">
       <div class="ph" data-label="img/depoimento-1.jpg"><img src="img/depoimento-1.jpg" alt="Depoimento"></div>
       <div class="ph" data-label="img/depoimento-2.jpg"><img src="img/depoimento-2.jpg" alt="Depoimento"></div>
       <div class="ph" data-label="img/depoimento-3.jpg"><img src="img/depoimento-3.jpg" alt="Depoimento"></div>
       <div class="ph" data-label="img/depoimento-4.jpg"><img src="img/depoimento-4.jpg" alt="Depoimento"></div>
     </div>
-    <p class="arraste">← arraste para ver mais →</p>
+    <div class="pontos depo-p" id="depo-pontos"></div>
   </div>
 </section>
 
@@ -340,7 +345,7 @@
     <div class="card basico">
       <span class="rot pill">Oferta básica</span>
       <h3>Kit Completo de Alfabetização</h3>
-      <div class="estrelas">★★★★★ <span class="nota">4,8/5</span></div>
+      <div class="estrelas">★★★★★ <span class="nota">4,8/5 — 350 avaliações</span></div>
       <div class="ph" data-label="img/mockup-kit.jpg "><img src="img/mockup-kit.jpg" alt="Kit básico"></div>
       <ul class="lista">
         <li>7 livros progressivos completos</li>
@@ -369,7 +374,7 @@
       <span class="rot">Pacote prêmio</span>
       <h3>Kit + 6 Bônus Exclusivos</h3>
       <div class="ph" data-label="img/mockup-premio.jpg "><img src="img/mockup-premio.jpg" alt="Pacote prêmio"></div>
-      <div class="estrelas">★★★★★ <span class="nota">4,8/5</span></div>
+      <div class="estrelas">★★★★★ <span class="nota">4,8/5 — 350 avaliações</span></div>
       <ul class="lista">
         <li>Tudo do Kit Completo</li>
         <li>🎁 Bônus 1 — Pré-silábico</li>
@@ -465,7 +470,7 @@
   }
 
   // carrossel
-  var slides = document.getElementById('slides'), pontos = document.getElementById('pontos');
+  var slides = document.getElementById('slides'), pontos = document.createElement('div');
   var total = slides.children.length;
   for (var i = 0; i < total; i++) pontos.appendChild(document.createElement('span'));
   function atual(){ return Math.round(slides.scrollLeft / slides.clientWidth); }
@@ -473,6 +478,15 @@
   function mover(d){ var n = (atual() + d + total) % total; slides.scrollTo({left: n * (slides.clientWidth + 12), behavior: 'smooth'}); }
   slides.addEventListener('scroll', marcar); marcar();
   setInterval(function(){ mover(1); }, 4000);
+
+  var dp = document.getElementById('depos'), dpp = document.getElementById('depo-pontos');
+  function depoMarcar(){
+    var cards = dp.children; if (dpp.children.length !== cards.length) { dpp.innerHTML=''; for (var i=0;i<cards.length;i++) dpp.appendChild(document.createElement('span')); }
+    var c = dp.scrollLeft + dp.clientWidth/2, best=0, d=1e9;
+    for (var i=0;i<cards.length;i++){ var m = cards[i].offsetLeft + cards[i].offsetWidth/2 - dp.offsetLeft; var x=Math.abs(m-c); if(x<d){d=x;best=i;} }
+    [].forEach.call(dpp.children,function(p,i){p.classList.toggle('on',i===best);});
+  }
+  dp.addEventListener('scroll', depoMarcar); window.addEventListener('load', depoMarcar); depoMarcar();
 </script>
 </body>
 </html>
