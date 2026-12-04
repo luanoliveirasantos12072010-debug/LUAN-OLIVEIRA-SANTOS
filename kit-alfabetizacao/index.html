@@ -161,7 +161,23 @@
   details[open] summary::after{transform:rotate(180deg)}
   details p{padding:0 22px 18px;color:#555}
 
-  footer{background:#1b2340;color:#c9cde0;text-align:center;font-size:13px;padding:28px 18px 90px}
+  .final{background:var(--creme2);padding:56px 0}
+  .cta-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#1f74d0,#4aa6ec);border-radius:32px;padding:44px 24px;text-align:center;color:#fff;box-shadow:0 20px 44px rgba(26,111,209,.25)}
+  .cta-card::before,.cta-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.13)}
+  .cta-card::before{width:170px;height:170px;top:-40px;right:-40px}
+  .cta-card::after{width:180px;height:180px;bottom:-60px;left:-50px}
+  .cta-card>*{position:relative;z-index:1}
+  .cta-card .brilho{font-size:38px;line-height:1;margin-bottom:12px}
+  .cta-card h2{color:#fff;font-size:clamp(24px,6vw,32px)}
+  .cta-card p{color:#eef5ff;font-size:17px;max-width:520px;margin:0 auto}
+  .btn.branco{background:#fff;color:var(--azul);box-shadow:0 10px 24px rgba(0,0,0,.15);font-size:clamp(14px,4.2vw,18px);white-space:nowrap;padding:18px 12px}
+  .cta-card .ok{margin-top:16px;font-size:15px;font-weight:700}
+  .cta-card .pg{font-size:13px;margin-top:6px;opacity:.9}
+  footer{background:#fff;border-top:1px solid var(--borda);text-align:center;font-size:13px;color:var(--cinza);padding:34px 18px 96px}
+  footer img{width:90px;margin:0 auto 10px}
+  footer .nome{font-family:'Fredoka';font-weight:600;font-size:16px;color:#333;margin-bottom:4px}
+  footer .links{margin-top:14px;display:flex;justify-content:center;gap:20px}
+  footer .links a{color:var(--cinza)}
 
   /* whatsapp lado esquerdo */
   .whats{position:fixed;left:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:#25d366;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:50}
@@ -399,13 +415,28 @@
       <details><summary>Tenho que pagar mensalidade?</summary><p>Não. É pagamento único e o acesso é vitalício.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 30 dias de garantia. É só mandar um e-mail pedindo o reembolso e devolvemos 100% do valor.</p></details>
     </div>
-    <a href="#ofertas" class="btn verde" style="margin-top:30px">Quero garantir meu kit</a>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final">
+  <div class="wrap">
+    <div class="cta-card">
+      <div class="brilho">✨</div>
+      <h2>A próxima palavrinha que seu filho ler sozinho pode ser uma conquista inesquecível! 💙</h2>
+      <p>Comece hoje a praticar com atividades divertidas e fáceis de usar. São apenas alguns minutinhos por dia para acompanhar de pertinho cada pequena evolução.</p>
+      <a href="#ofertas" class="btn branco">Quero ajudar meu filho a ler →</a>
+      <p class="ok">✓ Acesso vitalício ✓ 30 dias de garantia</p>
+      <p class="pg">Pagamento único e seguro via PIX ou cartão</p>
+    </div>
   </div>
 </section>
 
 <footer>
-  <p>Kit Completo de Alfabetização — Todos os direitos reservados.</p>
-  <p style="margin-top:6px">Este produto não garante resultados específicos; o desenvolvimento de cada criança é único.</p>
+  <img src="img/logo.webp" alt="Mundo do Aprendizado">
+  <p class="nome">Kit Completo de Alfabetização</p>
+  <p>© 2026 Mundo do Aprendizado · Todos os direitos reservados</p>
+  <div class="links"><a href="#">Política de Privacidade</a><a href="#">Termos de Uso</a></div>
 </footer>
 
 <a class="whats" id="whats" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
