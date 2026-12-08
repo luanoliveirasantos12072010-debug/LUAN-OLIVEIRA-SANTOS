@@ -14,7 +14,7 @@
   ],
   "rewrites": [
     {
-      "source": "/api/nv/:path*",
+      "source": "/api/nv/(.*)",
       "destination": "/api/coletar"
     },
     {
