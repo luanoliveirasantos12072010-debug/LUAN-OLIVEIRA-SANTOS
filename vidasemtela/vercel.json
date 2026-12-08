@@ -1,16 +1,76 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/ADM",
+      "destination": "/adm",
+      "permanent": false
+    },
+    {
+      "source": "/Adm",
+      "destination": "/adm",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/api/n/:path*", "destination": "https://tracking.novarkbr.com/:path*" }
+    {
+      "source": "/api/nv/:path*",
+      "destination": "/api/coletar"
+    },
+    {
+      "source": "/api/n/:path*",
+      "destination": "https://tracking.novarkbr.com/:path*"
+    }
   ],
   "headers": [
     {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://pay.vidasemtela.com>; rel=preconnect, <https://cdn.utmify.com.br>; rel=preconnect"
+        }
+      ]
+    },
+    {
       "source": "/_next/static/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/images/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/favicon.ico",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/adm",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ]
 }

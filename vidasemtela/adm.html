@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ADM · Vida Sem Telas</title>
+<style>
+  :root{ --verde:#12b76a; --verde-esc:#00855a; --fundo:#f4f4f7; --card:#fff; --texto:#1f2329; --apagado:#6b6f76; --borda:#e6e6ec; --vermelho:#d92d20; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--fundo); color:var(--texto); font-size:15px; }
+  header{ background:#262327; color:#fff; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; position:sticky; top:0; z-index:5; }
+  header b{ font-size:17px; }
+  header button{ background:transparent; color:#ccc; border:1px solid #555; border-radius:8px; padding:6px 10px; font-size:13px; }
+  main{ max-width:980px; margin:0 auto; padding:14px; }
+  .card{ background:var(--card); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  h2{ font-size:16px; margin:0 0 12px; }
+  .sub{ color:var(--apagado); font-size:13px; margin:-6px 0 12px; }
+  .filtros{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .filtros button, .filtros input{ border:1px solid var(--borda); background:#fff; border-radius:999px; padding:8px 14px; font-size:14px; color:var(--texto); }
+  .filtros button.on{ background:var(--texto); color:#fff; border-color:var(--texto); }
+  .kpis{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  @media(min-width:700px){ .kpis{ grid-template-columns:repeat(4,1fr); } }
+  .kpi{ background:var(--fundo); border-radius:12px; padding:12px; }
+  .kpi .n{ font-size:26px; font-weight:800; }
+  .kpi .l{ font-size:12.5px; color:var(--apagado); margin-top:2px; }
+  .kpi.bom .n{ color:var(--verde-esc); } .kpi.ruim .n{ color:var(--vermelho); }
+  .linha{ margin:10px 0; }
+  .linha .topo{ display:flex; justify-content:space-between; gap:10px; font-size:14px; }
+  .linha .topo span:last-child{ white-space:nowrap; font-weight:700; }
+  .linha .topo small{ color:var(--apagado); font-weight:500; }
+  .barra{ height:9px; background:#eceef2; border-radius:99px; overflow:hidden; margin-top:5px; }
+  .barra i{ display:block; height:100%; background:var(--verde); border-radius:99px; }
+  .barra.cinza i{ background:#9aa0a8; } .barra.vermelha i{ background:#f04438; }
+  .grupo{ font-size:12px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--apagado); margin:18px 0 4px; }
+  .grade{ display:grid; gap:14px; } @media(min-width:800px){ .grade{ grid-template-columns:1fr 1fr; } }
+  table{ width:100%; border-collapse:collapse; font-size:14px; }
+  td{ padding:7px 2px; border-bottom:1px solid var(--borda); } td:last-child{ text-align:right; font-weight:700; white-space:nowrap; }
+  .semana{ display:flex; align-items:flex-end; gap:6px; height:130px; }
+  .semana div{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; font-size:11px; color:var(--apagado); }
+  .semana b{ display:block; width:100%; background:var(--verde); border-radius:6px 6px 0 0; min-height:2px; }
+  .semana span{ margin-top:4px; } .semana em{ font-style:normal; color:var(--texto); font-weight:700; font-size:12px; }
+  .visita{ border:1px solid var(--borda); border-radius:12px; margin-bottom:8px; overflow:hidden; }
+  .visita summary{ list-style:none; cursor:pointer; padding:11px 12px; display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; font-size:14px; }
+  .visita summary::-webkit-details-marker{ display:none; }
+  .tag{ font-size:11.5px; padding:3px 8px; border-radius:99px; background:#eceef2; color:#444; font-weight:600; }
+  .tag.ok{ background:#d1fadf; color:#05603a; } .tag.no{ background:#fee4e2; color:#912018; }
+  .visita ol{ margin:0; padding:4px 14px 12px 34px; font-size:13.5px; color:#333; } .visita li{ margin:4px 0; }
+  .visita li b{ color:var(--apagado); font-weight:600; margin-right:6px; }
+  #login{ max-width:360px; margin:12vh auto; text-align:center; }
+  #login input{ width:100%; padding:14px; font-size:17px; border:1px solid var(--borda); border-radius:12px; margin:12px 0; }
+  #login button, .mais{ width:100%; padding:14px; font-size:16px; font-weight:800; border:0; border-radius:12px; background:var(--verde-esc); color:#fff; }
+  .erro{ color:var(--vermelho); min-height:20px; font-size:14px; }
+  .aviso{ background:#fffaeb; border:1px solid #fedf89; color:#7a2e0e; border-radius:12px; padding:14px; font-size:14px; line-height:1.5; }
+  .carregando{ opacity:.5; pointer-events:none; }
+</style>
+</head>
+<body>
+<div id="login" class="card">
+  <h2>Área do ADM</h2>
+  <p class="sub" style="margin:0">Vida Sem Telas</p>
+  <form id="f"><input id="senha" type="password" placeholder="Senha" autocomplete="current-password" autofocus><button>Entrar</button></form>
+  <p class="erro" id="erro"></p>
+</div>
+
+<div id="app" hidden>
+  <header><b>ADM · Vida Sem Telas</b><button id="sair">Sair</button></header>
+  <main>
+    <div class="card">
+      <div class="filtros">
+        <button data-d="0" class="on">Hoje</button><button data-d="1">Ontem</button><button data-d="2">Anteontem</button>
+        <input type="date" id="dia"><button id="atualizar">↻ Atualizar</button>
+      </div>
+    </div>
+    <div id="conteudo"></div>
+  </main>
+</div>
+
+<script>
+(function(){
+  var S = sessionStorage.getItem('adm_s') || '';
+  var diaAtual = '';
+  var limite = 100;
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var pct = function(a,b){ return b ? Math.round(a/b*100) : 0; };
+  var PRODUTO = { fhq88kf9:'Kit completo R$19,90', '7uaxb4u_1434232':'Kit completo R$19,90', e82bh0vj:'Kit R$7', 'bkrwbv3_1434324':'Kit R$7', '08us599m':'Kit completo com cupom (R$14,90)' };
+  var NOMES = {
+    landing_aberta:'Entrou na página', roleta_abriu:'A roleta apareceu', roleta_girou:'Clicou em GIRAR AGORA',
+    roleta_recusou:'Clicou em "Não quero o desconto"', roleta_copiou:'Clicou em COPIAR (cupom)',
+    roleta_fechou:'Clicou em QUERO MINHA OFERTA', roleta_aceitou_completo:'Aceitou o completo por R$14,90 (foi pro checkout)',
+    roleta_ficou_7:'Preferiu o de R$7 (foi pro checkout)', landing_clique_compra:'Clicou para ir ao CHECKOUT', landing_saida:'Saiu da página'
+  };
+
+  function hojeSP(off){
+    var d = new Date(Date.now() - (off||0)*86400000);
+    return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+  }
+  function chamar(dia){
+    return fetch('/api/adm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:S,dia:dia,limite:limite})})
+      .then(function(r){ return r.json().then(function(j){ j._status = r.status; return j; }); });
+  }
+
+  $('f').onsubmit = function(e){
+    e.preventDefault(); S = $('senha').value; $('erro').textContent = 'Entrando...';
+    chamar(hojeSP(0)).then(function(j){
+      if (j._status === 401){ $('erro').textContent = 'Senha errada.'; return; }
+      sessionStorage.setItem('adm_s', S); abrir(j);
+    }).catch(function(){ $('erro').textContent = 'Sem conexão. Tente de novo.'; });
+  };
+  $('sair').onclick = function(){ sessionStorage.removeItem('adm_s'); location.reload(); };
+  document.querySelectorAll('[data-d]').forEach(function(b){ b.onclick = function(){ carregar(hojeSP(+b.dataset.d)); }; });
+  $('dia').onchange = function(){ if (this.value) carregar(this.value); };
+  $('atualizar').onclick = function(){ carregar(diaAtual); };
+
+  function carregar(dia){
+    $('conteudo').classList.add('carregando');
+    chamar(dia).then(function(j){
+      if (j._status === 401){ sessionStorage.removeItem('adm_s'); location.reload(); return; }
+      mostrar(j);
+    }).catch(function(){ $('conteudo').classList.remove('carregando'); alert('Sem conexão. Tente de novo.'); });
+  }
+  function abrir(j){ $('login').hidden = true; $('app').hidden = false; mostrar(j); }
+
+  function linha(rotulo, n, base, cls, extra){
+    return '<div class="linha"><div class="topo"><span>'+rotulo+(extra?' <small>'+extra+'</small>':'')+'</span><span>'+n+' <small>('+pct(n,base)+'%)</small></span></div><div class="barra '+(cls||'')+'"><i style="width:'+Math.min(100,pct(n,base))+'%"></i></div></div>';
+  }
+  function tabela(titulo, lista){
+    if (!lista || !lista.length) return '<div class="card"><h2>'+titulo+'</h2><p class="sub">Sem dados ainda.</p></div>';
+    return '<div class="card"><h2>'+titulo+'</h2><table>'+lista.map(function(x){ return '<tr><td>'+esc(x[0])+'</td><td>'+x[1]+'</td></tr>'; }).join('')+'</table></div>';
+  }
+  function fmtTempo(s){ if (s < 60) return s+'s'; var m = Math.floor(s/60); return m+'min '+(s%60)+'s'; }
+
+  function mostrar(j){
+    $('conteudo').classList.remove('carregando');
+    diaAtual = j.dia || diaAtual;
+    $('dia').value = diaAtual;
+    document.querySelectorAll('[data-d]').forEach(function(b){ b.classList.toggle('on', hojeSP(+b.dataset.d) === diaAtual); });
+    if (j.erro === 'banco'){
+      $('conteudo').innerHTML = '<div class="aviso"><b>Falta ligar o banco de dados.</b><br>Na Vercel, abra o projeto <b>vida-sem-telas</b> → <b>Storage</b> → <b>Create Database</b> → escolha <b>Upstash (Redis)</b> → <b>Create</b> e conecte ao projeto. Depois vá em <b>Deployments</b> e clique em <b>Redeploy</b>. A partir daí as visitas começam a aparecer aqui.</div>';
+      return;
+    }
+    if (j.erro){ $('conteudo').innerHTML = '<div class="aviso">Erro ao carregar: '+esc(j.detalhe||j.erro)+'</div>'; return; }
+    var f = j.funil, V = f.landing_aberta || 0, R = f.roleta_abriu || 0;
+    var naoFoi = Math.max(0, V - (f.checkout||0));
+    var h = '';
+    h += '<div class="card"><h2>Resumo do dia</h2><div class="kpis">'
+      + '<div class="kpi"><div class="n">'+V+'</div><div class="l">pessoas entraram na página</div></div>'
+      + '<div class="kpi bom"><div class="n">'+(f.checkout||0)+'</div><div class="l">foram pro checkout ('+pct(f.checkout||0,V)+'%)</div></div>'
+      + '<div class="kpi ruim"><div class="n">'+(j.saiuRapido||0)+'</div><div class="l">saíram em menos de 10 segundos</div></div>'
+      + '<div class="kpi"><div class="n">'+fmtTempo(j.tempoMedio||0)+'</div><div class="l">tempo médio na página</div></div>'
+      + '</div></div>';
+
+    h += '<div class="card"><h2>Caminho das pessoas</h2><p class="sub">Cada pessoa conta uma vez por dia. A porcentagem é sobre quem entrou na página.</p>';
+    h += linha('Entraram na página', V, V);
+    h += '<div class="grupo">Roleta</div>';
+    h += linha('Viram a roleta', R, V);
+    h += linha('Clicaram em GIRAR AGORA', f.roleta_girou||0, V);
+    h += linha('Clicaram em "Não quero o desconto"', f.roleta_recusou||0, V, 'vermelha');
+    h += linha('Clicaram em COPIAR (cupom)', f.roleta_copiou||0, V);
+    h += linha('Clicaram em QUERO MINHA OFERTA', f.roleta_fechou||0, V);
+    if (f.roleta_aceitou_completo) h += linha('Aceitaram o completo por R$14,90', f.roleta_aceitou_completo, V);
+    if (f.roleta_ficou_7) h += linha('Preferiram o de R$7', f.roleta_ficou_7, V);
+    h += '<div class="grupo">Até onde desceram na página</div>';
+    h += linha('Viram 25% da página', f.rolagem_25||0, V, 'cinza');
+    h += linha('Viram 50% da página', f.rolagem_50||0, V, 'cinza');
+    h += linha('Viram 75% da página', f.rolagem_75||0, V, 'cinza');
+    h += linha('Viram a página toda (100%)', f.rolagem_100||0, V, 'cinza');
+    h += '<div class="grupo">Checkout</div>';
+    h += linha('Foram pro checkout (qualquer botão)', f.checkout||0, V);
+    h += linha('→ Kit completo R$19,90', (f.checkout_fhq88kf9||0)+(f.checkout_7uaxb4u_1434232||0), V);
+    h += linha('→ Kit R$7', (f.checkout_e82bh0vj||0)+(f.checkout_bkrwbv3_1434324||0), V);
+    if (f.checkout_08us599m) h += linha('→ Kit completo com cupom R$14,90', f.checkout_08us599m, V);
+    h += '<div class="grupo">Saída</div>';
+    h += linha('Saíram sem ir pro checkout', naoFoi, V, 'vermelha');
+    h += linha('Saíram em menos de 10 segundos', j.saiuRapido||0, V, 'vermelha');
+    if (f.outra_pagina) h += linha('Abriram outras páginas (contato, reembolso...)', f.outra_pagina, V, 'cinza');
+    h += '</div>';
+
+    var max = Math.max.apply(null, j.semana.map(function(s){ return s.visitas; }).concat([1]));
+    h += '<div class="card"><h2>Últimos 7 dias</h2><p class="sub">Barra = pessoas que entraram · número de baixo = foram pro checkout</p><div class="semana">'
+      + j.semana.map(function(s){ return '<div><em>'+s.visitas+'</em><b style="height:'+Math.round(s.visitas/max*85)+'%"></b><span>'+s.dia.slice(8)+'/'+s.dia.slice(5,7)+'</span><span style="color:var(--verde-esc);font-weight:700">'+s.checkout+'</span></div>'; }).join('')
+      + '</div></div>';
+
+    h += '<div class="grade">' + tabela('De onde vieram', j.origens) + tabela('Cidades', j.cidades) + tabela('Aparelho', j.aparelhos)
+      + tabela('Campanhas (utm_campaign)', (j.campanhas||[]).filter(function(x){ return x[0] !== 'Não identificado'; })) + '</div>';
+
+    h += '<div class="card"><h2>Cada visita (mais recentes primeiro)</h2><p class="sub">Toque numa visita para ver tudo o que a pessoa fez.</p>';
+    if (!j.visitas.length) h += '<p class="sub">Nenhuma visita neste dia ainda.</p>';
+    j.visitas.forEach(function(v){
+      var m = v.meta || {}, passos = v.passos || [];
+      var foi = passos.some(function(p){ return /landing_clique_compra|roleta_aceitou_completo|roleta_ficou_7/.test(p); });
+      var lugar = [m.cidade, m.estado].filter(Boolean).join(' - ') || 'Cidade não identificada';
+      h += '<details class="visita"><summary><b>'+esc(m.h || (passos[0]||'').split('|')[0] || '--')+'</b>'
+        + '<span>'+esc(lugar)+'</span><span class="tag">'+esc(m.origem||'?')+'</span><span class="tag">'+esc(m.aparelho||'?')+'</span>'
+        + (foi ? '<span class="tag ok">Foi pro checkout</span>' : (v.saida ? '<span class="tag no">Saiu'+(v.saida.s<10?' rápido':'')+'</span>' : ''))
+        + (v.saida ? '<span class="tag">'+fmtTempo(v.saida.s)+' · viu '+v.saida.r+'%</span>' : '')
+        + '</summary><ol>';
+      if (m.campanha) h += '<li><b>Campanha</b>'+esc(m.campanha)+(m.anuncio?' · anúncio: '+esc(m.anuncio):'')+'</li>';
+      passos.forEach(function(p){
+        var x = p.split('|'), hora = x[0], ev = x[1], det = x[2] || '', pag = x[3] || '/';
+        var t = NOMES[ev] || ev;
+        if (ev === 'landing_rolagem') t = 'Desceu até ' + det + ' da página';
+        else if (ev === 'landing_clique_compra') t = 'Foi pro CHECKOUT: ' + det.replace(/\[([a-z0-9_]+)\]/i, function(_, k){ return '(' + (PRODUTO[k] || k) + ')'; });
+        else if (ev === 'landing_saida') t = 'Saiu da página (' + det + ')';
+        else if (ev === 'landing_aberta' && pag !== '/') t = 'Abriu a página ' + pag;
+        h += '<li><b>'+esc(hora)+'</b>'+esc(t)+'</li>';
+      });
+      h += '</ol></details>';
+    });
+    if (j.visitas.length >= limite) h += '<button class="mais" id="mais">Ver mais visitas</button>';
+    h += '</div>';
+    $('conteudo').innerHTML = h;
+    var mais = $('mais'); if (mais) mais.onclick = function(){ limite += 200; carregar(diaAtual); };
+  }
+
+  if (S) chamar(hojeSP(0)).then(function(j){ if (j._status === 401){ sessionStorage.removeItem('adm_s'); return; } abrir(j); }).catch(function(){});
+})();
+</script>
+</body>
+</html>
